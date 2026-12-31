@@ -282,9 +282,8 @@ function findcommand() {
 
 async function finishedReading(data, scanType) {
     try {
-        console.warn(data)
-        console.warn(data.map(x => x.length).sort((a, b) => a - b))
-        console.warn(data.map(x => x.length).sort((a, b) => a - b).reduce((a, b) => a + b, 0)/1000)
+        const payloadSizeKb = Math.round(data.reduce((sum, x) => sum + x.length, 0) / 1000);
+        console.log("Scanner captured " + data.length + " payloads (" + payloadSizeKb + " KB)");
 
         if (data.length == 0) {
             if (Files.isMac()) {
@@ -299,7 +298,7 @@ async function finishedReading(data, scanType) {
         const response = await postData(api + '/getItems', {
             data: data
         });
-        console.log(response);
+        console.log("Scanner server response: " + (response && response.status));
 
         if (response.status == "SUCCESS") {
             const equips = response.data || [];
@@ -332,7 +331,6 @@ No items were found during the scan. This can happen due to network compatibilit
 
             var convertedItems = convertItems(rawItems, scanType);
             var lv0items = convertedItems.filter(x => x.level == 0);
-            console.log(convertedItems);
 
             var convertedHeroes = convertUnits(rawUnits, scanType);
 
@@ -475,19 +473,18 @@ function launchScanner(command, scanType) {
             console.error(str);
         })
 
+        let output = '';
         scannerChild.stdout.on('data', (message) => {
             message = message.toString()
-            console.log(message)
+            console.log("Scan chunk received (" + message.length + " chars)")
 
-            bufferArray.push(message)
+            output += message
 
-            if (message.includes('DONE')) {
-                console.log(bufferArray.join('').split('&').filter(x => !x.includes('DONE')))
-                data = bufferArray.join('').split('&').filter(x => !x.includes('DONE')).map(x => x.replace(/\s/g,''))
-                // data = bufferArray.join('').split('&').filter(x => !x.includes('DONE')).map(x => x.replaceAll('↵', '')).map(x => x.replaceAll('\n', '')).map(x => x.replaceAll('\r', ''))
-                finishedReading(data, scanType);
-            } else {
-                data.push(message);
+            if (output.includes('DONE')) {
+                const parsed = output.split('&').filter(x => !x.includes('DONE')).map(x => x.replace(/\s/g,''));
+                console.log(parsed)
+                data = parsed;
+                finishedReading(parsed, scanType);
             }
         });
         console.log("Started scanning")
@@ -544,9 +541,6 @@ module.exports = {
 
     end: async () => {
         try {
-            scannerChild.stdin.write('END\n');
-            scannerChild.stdin.write('END\n');
-
             if (!scannerChild) {
                 console.error("No scan was started");
                 Notifier.error("No scan was started");
@@ -825,20 +819,30 @@ const setsByIngameSet = {
 
 async function postData(url = '', data = {}) {
   // Default options are marked with *
-  const response = await fetch(url, {
-    method: 'POST', // *GET, POST, PUT, DELETE, etc.
-    mode: 'cors', // no-cors, *cors, same-origin
-    cache: 'no-cache', // *default, no-cache, reload, force-cache, only-if-cached
-    credentials: 'same-origin', // include, *same-origin, omit
-    headers: {
-      'Content-Type': 'application/json'
-      // 'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    redirect: 'follow', // manual, *follow, error
-    referrerPolicy: 'no-referrer', // no-referrer, *no-referrer-when-downgrade, origin, origin-when-cross-origin, same-origin, strict-origin, strict-origin-when-cross-origin, unsafe-url
-    body: JSON.stringify(data) // body data type must match "Content-Type" header
-  });
-  return response.json(); // parses JSON response into native JavaScript objects
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 60000);
+  try {
+    const response = await fetch(url, {
+      method: 'POST', // *GET, POST, PUT, DELETE, etc.
+      mode: 'cors', // no-cors, *cors, same-origin
+      cache: 'no-cache', // *default, no-cache, reload, force-cache, only-if-cached
+      credentials: 'same-origin', // include, *same-origin, omit
+      headers: {
+        'Content-Type': 'application/json'
+        // 'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      redirect: 'follow', // manual, *follow, error
+      referrerPolicy: 'no-referrer', // no-referrer, *no-referrer-when-downgrade, origin, origin-when-cross-origin, same-origin, strict-origin, strict-origin-when-cross-origin, unsafe-url
+      body: JSON.stringify(data), // body data type must match "Content-Type" header
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status + " " + response.statusText);
+    }
+    return response.json(); // parses JSON response into native JavaScript objects
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function isPercent(stat) {

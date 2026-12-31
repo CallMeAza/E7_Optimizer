@@ -28,7 +28,7 @@ window.jQuery = $;
 <link rel="stylesheet" type="text/css" href="node_modules/animate.css/animate.min.css">
 <link rel="stylesheet" type="text/css" href="css/style.css">
 <link rel="stylesheet" type="text/css" href="css/rangeslider.css">
-<link rel="stylesheet" type="text/css" id="darkThemeCss" disabled href="css/darktheme.css">
+<link rel="stylesheet" type="text/css" id="darkThemeCss" href="css/darktheme.css">
 
 <link
   rel="stylesheet"
@@ -37,12 +37,6 @@ window.jQuery = $;
 <link rel="stylesheet" type="text/css" href="css/awn.css"></link>
 </head>
 <body>
-<div class="darkModeToggleContainer">
-  <label id="darkSwitch" class="darkSwitch">
-    <input type="checkbox" id="darkSlider">
-    <span class="darkSlider round"></span>
-  </label>
-</div>
 <!-- <div class="coffeeContainer">
   <img class="coffeeContainerImage" id="coffeeImage" src="./assets/coffee.png">
 </div> -->
@@ -76,17 +70,9 @@ window.jQuery = $;
   <input type="radio" name="tabset" id="tab8" >
   <label for="tab8" class="tabLabel" data-t>Information</label>
 
-  <input type="radio" name="tabset" id="tab9" disabled>
-  <label for="tab9" class="tabLabelLink" data-t onclick="electron.shell.openExternal('https://fribbels.github.io/e7/hero-library.html');" >Hero Library ⧉</label>
-
   <input type="radio" name="tabset" id="tab10" disabled >
   <label for="tab10" class="tabLabelLink" data-t onclick="electron.shell.openExternal('https://fribbels.github.io/e7/gw-meta.html');" >GW Meta ⧉</label>
 
-  <input type="radio" name="tabset" id="tab11" disabled >
-  <label for="tab11" class="tabLabelLink" data-t onclick="electron.shell.openExternal('https://www.buymeacoffee.com/fribbels');" >Donate ⧉</label>
-
-  <input type="radio" name="tabset" id="tab12" disabled >
-  <label for="tab12" class="tabLabelLink" data-t onclick="electron.shell.openExternal('https://discord.gg/rDmB4Un7qg');" >Discord ⧉</label>
   <!-- Tab 10 -->
 <!--   <input type="radio" name="tabset" id="tab10" style="display: none">
   <label for="tab10" class="tabLabel" style="display: none" data-t>Subprocess Debugger</label>
@@ -101,7 +87,7 @@ window.jQuery = $;
 
               <div class="panelLabel">
                 <div class="panelLabelText" data-t>Hero</div>
-                <img src="./assets/tooltip.png" class="tooltipImageRight" id="heroTooltip"></img>
+                <img src="./assets/tooltip_dt.png" class="tooltipImageRight" id="heroTooltip"></img>
               </div>
 
 
@@ -130,12 +116,12 @@ window.jQuery = $;
             <div id="preview-panel" class="constraints-panel-col-med">
               <div class="panelLabel">
                 <div class="panelLabelText" id="statsPreviewLabel" data-content=" (clear)" data-t>Stats</div>
-                <img src="./assets/tooltip.png" class="tooltipImageRight" id="previewTooltip"></img>
+                <img src="./assets/tooltip_dt.png" class="tooltipImageRight" id="previewTooltip"></img>
               </div>
 
               <div class="statPreviewContainer">
                 <div class="statPreviewRow">
-                  <img src="./assets/statatkdark.png" class="statPreviewImg"></img>
+                  <img src="./assets/statatk_dt.png" class="statPreviewImg"></img>
                   <div class="statPreviewBefore" id="atkStatBefore">0</div>
                   <div class="statPreviewArrow">➤</div>
                   <div class="statPreviewAfter" id="atkStatAfter"></div>
@@ -143,7 +129,7 @@ window.jQuery = $;
                 </div>
 
                 <div class="statPreviewRow">
-                  <img src="./assets/statdefdark.png" class="statPreviewImg"></img>
+                  <img src="./assets/statdef_dt.png" class="statPreviewImg"></img>
                   <div class="statPreviewBefore" id="defStatBefore">0</div>
                   <div class="statPreviewArrow">➤</div>
                   <div class="statPreviewAfter" id="defStatAfter"></div>
@@ -151,7 +137,7 @@ window.jQuery = $;
                 </div>
 
                 <div class="statPreviewRow">
-                  <img src="./assets/stathpdark.png" class="statPreviewImg"></img>
+                  <img src="./assets/stathp_dt.png" class="statPreviewImg"></img>
                   <div class="statPreviewBefore" id="hpStatBefore">0</div>
                   <div class="statPreviewArrow">➤</div>
                   <div class="statPreviewAfter" id="hpStatAfter"></div>
@@ -159,7 +145,7 @@ window.jQuery = $;
                 </div>
 
                 <div class="statPreviewRow">
-                  <img src="./assets/statspddark.png" class="statPreviewImg"></img>
+                  <img src="./assets/statspd_dt.png" class="statPreviewImg"></img>
                   <div class="statPreviewBefore" id="spdStatBefore">0</div>
                   <div class="statPreviewArrow">➤</div>
                   <div class="statPreviewAfter" id="spdStatAfter"></div>
@@ -167,7 +153,7 @@ window.jQuery = $;
                 </div>
 
                 <div class="statPreviewRow">
-                  <img src="./assets/statcrdark.png" class="statPreviewImg"></img>
+                  <img src="./assets/statcr_dt.png" class="statPreviewImg"></img>
                   <div class="statPreviewBefore" id="crStatBefore">0</div>
                   <div class="statPreviewArrow">➤</div>
                   <div class="statPreviewAfter" id="crStatAfter"></div>
@@ -175,7 +161,7 @@ window.jQuery = $;
                 </div>
 
                 <div class="statPreviewRow">
-                  <img src="./assets/statcddark.png" class="statPreviewImg"></img>
+                  <img src="./assets/statcd_dt.png" class="statPreviewImg"></img>
                   <div class="statPreviewBefore" id="cdStatBefore">0</div>
                   <div class="statPreviewArrow">➤</div>
                   <div class="statPreviewAfter" id="cdStatAfter"></div>
@@ -183,7 +169,7 @@ window.jQuery = $;
                 </div>
 
                 <div class="statPreviewRow">
-                  <img src="./assets/stateffdark.png" class="statPreviewImg"></img>
+                  <img src="./assets/stateff_dt.png" class="statPreviewImg"></img>
                   <div class="statPreviewBefore" id="effStatBefore">0</div>
                   <div class="statPreviewArrow">➤</div>
                   <div class="statPreviewAfter" id="effStatAfter"></div>
@@ -191,7 +177,7 @@ window.jQuery = $;
                 </div>
 
                 <div class="statPreviewRow">
-                  <img src="./assets/statresdark.png" class="statPreviewImg"></img>
+                  <img src="./assets/statres_dt.png" class="statPreviewImg"></img>
                   <div class="statPreviewBefore" id="resStatBefore">0</div>
                   <div class="statPreviewArrow">➤</div>
                   <div class="statPreviewAfter" id="resStatAfter"></div>
@@ -221,7 +207,7 @@ window.jQuery = $;
 
             <div id="options-panel" class="constraints-panel-col-small">
               <div class="panelLabel">
-                <img src="./assets/tooltip.png" class="tooltipImageLeft" id="optionsTooltip"></img>
+                <img src="./assets/tooltip_dt.png" class="tooltipImageLeft" id="optionsTooltip"></img>
                 <div class="panelLabelText" id="optionsLabel" data-content=" (clear)" data-t>Options</div>
               </div>
               <div>
@@ -291,7 +277,7 @@ window.jQuery = $;
 
             <div id="placeholder-panel" class="constraints-panel-col-small">
               <div class="panelLabel">
-                <img src="./assets/tooltip.png" class="tooltipImageLeft" id="filterStatsTooltip"></img>
+                <img src="./assets/tooltip_dt.png" class="tooltipImageLeft" id="filterStatsTooltip"></img>
                 <div class="panelLabelText" id="statsLabel" data-content=" (clear)" data-t>Stat filters</div>
               </div>
               <input type="number" id="inputMinAtkLimit" class="optimizer-number-input stat-number-input">
@@ -342,7 +328,7 @@ window.jQuery = $;
               <div class="horizontalSpace" style="height:1px"></div>
 
               <div class="panelLabel">
-                <img src="./assets/tooltip.png" class="tooltipImageLeft" id="filterSkillsTooltip"></img>
+                <img src="./assets/tooltip_dt.png" class="tooltipImageLeft" id="filterSkillsTooltip"></img>
                 <div class="panelLabelText" id="skillsLabel" data-content=" (clear)" data-t>Skill filters</div>
               </div>
 
@@ -361,7 +347,7 @@ window.jQuery = $;
 
             <div id="placeholder-panel" class="constraints-panel-col-small">
               <div class="panelLabel">
-                <img src="./assets/tooltip.png" class="tooltipImageLeft" id="filterRatingsTooltip"></img>
+                <img src="./assets/tooltip_dt.png" class="tooltipImageLeft" id="filterRatingsTooltip"></img>
                 <div class="panelLabelText" id="ratingsLabel" data-content=" (clear)" data-t>Rating filters</div>
               </div>
 
@@ -431,7 +417,7 @@ window.jQuery = $;
             <div id="stat-priority-panel" class="constraints-panel-col">
 
               <div class="panelLabel">
-                <img src="./assets/tooltip.png" class="tooltipImageLeft" id="substatPriorityTooltip"></img>
+                <img src="./assets/tooltip_dt.png" class="tooltipImageLeft" id="substatPriorityTooltip"></img>
                 <div class="panelLabelText" id="substatPriorityLabel" data-t>Substat priority (clear)</div>
               </div>
 
@@ -518,7 +504,7 @@ window.jQuery = $;
 
             <div id="constraints-focus-panel" class="constraints-panel-col">
               <div class="panelLabel">
-                <img src="./assets/tooltip.png" class="tooltipImageLeft" id="accessoryMainStatsTooltip"></img>
+                <img src="./assets/tooltip_dt.png" class="tooltipImageLeft" id="accessoryMainStatsTooltip"></img>
                 <div class="panelLabelText" id="accessorySetsLabel" data-content=" (clear)" data-t>Accessory main stats</div>
               </div>
 
@@ -559,7 +545,7 @@ window.jQuery = $;
               <div class="horizontalSpace" ></div>
 
               <div class="panelLabel">
-                <img src="./assets/tooltip.png" class="tooltipImageLeft" id="setsTooltip"></img>
+                <img src="./assets/tooltip_dt.png" class="tooltipImageLeft" id="setsTooltip"></img>
                 <div class="panelLabelText" data-t>Sets</div>
               </div>
 
@@ -634,7 +620,7 @@ window.jQuery = $;
               <div class="horizontalSpace" ></div>
 
               <div class="panelLabel">
-                <img src="./assets/tooltip.png" class="tooltipImageLeft" id="excludeTooltip"></img>
+                <img src="./assets/tooltip_dt.png" class="tooltipImageLeft" id="excludeTooltip"></img>
                 <div class="panelLabelText" data-t>Exclude</div>
               </div>
 
@@ -683,7 +669,7 @@ window.jQuery = $;
               <div class="topHalfRightPanel">
                 <div class="panelLabel">
                   <div class="panelLabelText" data-t>Filter/Search details</div>
-                  <img src="./assets/tooltip.png" class="tooltipImageRight" id="filterDetailsTooltip"></img>
+                  <img src="./assets/tooltip_dt.png" class="tooltipImageRight" id="filterDetailsTooltip"></img>
                 </div>
 
                 <div class="leftRightText">
@@ -730,7 +716,7 @@ window.jQuery = $;
               <div class="optimizerActionButtons">
                 <div class="panelLabel" style="margin: auto;">
                   <div class="panelLabelText" data-t>Actions</div>
-                  <img src="./assets/tooltip.png" class="tooltipImageRight" id="actionsTooltip"></img>
+                  <img src="./assets/tooltip_dt.png" class="tooltipImageRight" id="actionsTooltip"></img>
                 </div>
                 <div class="optimizerActionButtonsRow">
                   <input type="submit" class="gearActionButton" value="Equip" id="gearPreviewEquip" data-t>
@@ -863,7 +849,7 @@ window.jQuery = $;
         <div class="panelLabel gearTabTopPanelLabel">
           <div class="gearTabTopPanelLabelLeft">
             <div class="panelLabelText" data-t>Gear table</div>
-            <img src="./assets/tooltip.png" class="tooltipImageRight" id="gearTableTooltip"></img>
+            <img src="./assets/tooltip_dt.png" class="tooltipImageRight" id="gearTableTooltip"></img>
           </div>
 
           <span class="selectedCountLabel" data-t>Selected:</span><div class="selectedCount" id="selectedCount">0</div>
@@ -874,7 +860,7 @@ window.jQuery = $;
         </div>
         <div class="panelLabel">
           <div class="panelLabelText" data-t>Actions</div>
-          <img src="./assets/tooltip.png" class="tooltipImageRight" id="gearActionsTooltip"></img>
+          <img src="./assets/tooltip_dt.png" class="tooltipImageRight" id="gearActionsTooltip"></img>
         </div>
 
         <div class="gearPanelButtonRow">
@@ -890,7 +876,7 @@ window.jQuery = $;
 
         <div class="panelLabel">
           <div class="panelLabelText" data-t>Filters</div>
-          <img src="./assets/tooltip.png" class="tooltipImageRight" id="gearFiltersTooltip"></img>
+          <img src="./assets/tooltip_dt.png" class="tooltipImageRight" id="gearFiltersTooltip"></img>
         </div>
 
         <div class="gearTabBottomPanel">
@@ -1081,13 +1067,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="mainStatAttackPercentFilter">
-                      <img class="gearTabIcon" id="mainStatAttackPercentFilterIcon" src="./assets/statatkpercentdark.png"></img>
+                      <img class="gearTabIcon" id="mainStatAttackPercentFilterIcon" src="./assets/statatkpercent_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Attack %</div>
                     </div>
                   </div>
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="mainStatAttackFilter">
-                      <img class="gearTabIcon" id="mainStatAttackFilterIcon" src="./assets/statatkdark.png"></img>
+                      <img class="gearTabIcon" id="mainStatAttackFilterIcon" src="./assets/statatk_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Attack</div>
                     </div>
                   </div>
@@ -1095,13 +1081,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="mainStatHealthPercentFilter">
-                      <img class="gearTabIcon" id="mainStatHealthPercentFilterIcon" src="./assets/stathppercentdark.png"></img>
+                      <img class="gearTabIcon" id="mainStatHealthPercentFilterIcon" src="./assets/stathppercent_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Health %</div>
                     </div>
                   </div>
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="mainStatHealthFilter">
-                      <img class="gearTabIcon" id="mainStatHealthFilterIcon" src="./assets/stathpdark.png"></img>
+                      <img class="gearTabIcon" id="mainStatHealthFilterIcon" src="./assets/stathp_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Health</div>
                     </div>
                   </div>
@@ -1109,13 +1095,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="mainStatDefensePercentFilter">
-                      <img class="gearTabIcon" id="mainStatDefensePercentFilterIcon" src="./assets/statdefpercentdark.png"></img>
+                      <img class="gearTabIcon" id="mainStatDefensePercentFilterIcon" src="./assets/statdefpercent_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Defense %</div>
                     </div>
                   </div>
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="mainStatDefenseFilter">
-                      <img class="gearTabIcon" id="mainStatDefenseFilterIcon" src="./assets/statdefdark.png"></img>
+                      <img class="gearTabIcon" id="mainStatDefenseFilterIcon" src="./assets/statdef_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Defense</div>
                     </div>
                   </div>
@@ -1123,13 +1109,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="mainStatCrFilter">
-                      <img class="gearTabIcon" id="mainStatCrFilterIcon" src="./assets/statcrdark.png"></img>
+                      <img class="gearTabIcon" id="mainStatCrFilterIcon" src="./assets/statcr_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Crit Chance</div>
                     </div>
                   </div>
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="mainStatCdFilter">
-                      <img class="gearTabIcon" id="mainStatCdFilterIcon" src="./assets/statcddark.png"></img>
+                      <img class="gearTabIcon" id="mainStatCdFilterIcon" src="./assets/statcd_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Crit Damage</div>
                     </div>
                   </div>
@@ -1137,13 +1123,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="mainStatEffFilter">
-                      <img class="gearTabIcon" id="mainStatEffFilterIcon" src="./assets/stateffdark.png"></img>
+                      <img class="gearTabIcon" id="mainStatEffFilterIcon" src="./assets/stateff_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Effectiveness</div>
                     </div>
                   </div>
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="mainStatEffResFilter">
-                      <img class="gearTabIcon" id="mainStatEffResFilterIcon" src="./assets/statresdark.png"></img>
+                      <img class="gearTabIcon" id="mainStatEffResFilterIcon" src="./assets/statres_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Effect Resist</div>
                     </div>
                   </div>
@@ -1151,7 +1137,7 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="mainStatSpeedFilter">
-                      <img class="gearTabIcon" id="mainStatSpeedFilterIcon" src="./assets/statspddark.png"></img>
+                      <img class="gearTabIcon" id="mainStatSpeedFilterIcon" src="./assets/statspd_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Speed</div>
                     </div>
                   </div>
@@ -1165,13 +1151,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="subStatAttackPercentFilter">
-                      <img class="gearTabIcon" id="subStatAttackPercentFilterIcon" src="./assets/statatkpercentdark.png"></img>
+                      <img class="gearTabIcon" id="subStatAttackPercentFilterIcon" src="./assets/statatkpercent_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Attack %</div>
                     </div>
                   </div>
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="subStatAttackFilter">
-                      <img class="gearTabIcon" id="subStatAttackFilterIcon" src="./assets/statatkdark.png"></img>
+                      <img class="gearTabIcon" id="subStatAttackFilterIcon" src="./assets/statatk_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Attack</div>
                     </div>
                   </div>
@@ -1179,13 +1165,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="subStatHealthPercentFilter">
-                      <img class="gearTabIcon" id="subStatHealthPercentFilterIcon" src="./assets/stathppercentdark.png"></img>
+                      <img class="gearTabIcon" id="subStatHealthPercentFilterIcon" src="./assets/stathppercent_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Health %</div>
                     </div>
                   </div>
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="subStatHealthFilter">
-                      <img class="gearTabIcon" id="subStatHealthFilterIcon" src="./assets/stathpdark.png"></img>
+                      <img class="gearTabIcon" id="subStatHealthFilterIcon" src="./assets/stathp_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Health</div>
                     </div>
                   </div>
@@ -1193,13 +1179,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="subStatDefensePercentFilter">
-                      <img class="gearTabIcon" id="subStatDefensePercentFilterIcon" src="./assets/statdefpercentdark.png"></img>
+                      <img class="gearTabIcon" id="subStatDefensePercentFilterIcon" src="./assets/statdefpercent_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Defense %</div>
                     </div>
                   </div>
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="subStatDefenseFilter">
-                      <img class="gearTabIcon" id="subStatDefenseFilterIcon" src="./assets/statdefdark.png"></img>
+                      <img class="gearTabIcon" id="subStatDefenseFilterIcon" src="./assets/statdef_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Defense</div>
                     </div>
                   </div>
@@ -1207,13 +1193,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="subStatCrFilter">
-                      <img class="gearTabIcon" id="subStatCrFilterIcon" src="./assets/statcrdark.png"></img>
+                      <img class="gearTabIcon" id="subStatCrFilterIcon" src="./assets/statcr_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Crit Chance</div>
                     </div>
                   </div>
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="subStatCdFilter">
-                      <img class="gearTabIcon" id="subStatCdFilterIcon" src="./assets/statcddark.png"></img>
+                      <img class="gearTabIcon" id="subStatCdFilterIcon" src="./assets/statcd_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Crit Damage</div>
                     </div>
                   </div>
@@ -1221,13 +1207,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="subStatEffFilter">
-                      <img class="gearTabIcon" id="subStatEffFilterIcon" src="./assets/stateffdark.png"></img>
+                      <img class="gearTabIcon" id="subStatEffFilterIcon" src="./assets/stateff_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Effectiveness</div>
                     </div>
                   </div>
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="subStatEffResFilter">
-                      <img class="gearTabIcon" id="subStatEffResFilterIcon" src="./assets/statresdark.png"></img>
+                      <img class="gearTabIcon" id="subStatEffResFilterIcon" src="./assets/statres_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Effect Resist</div>
                     </div>
                   </div>
@@ -1235,13 +1221,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="subStatSpeedFilter">
-                      <img class="gearTabIcon" id="subStatSpeedFilterIcon" src="./assets/statspddark.png"></img>
+                      <img class="gearTabIcon" id="subStatSpeedFilterIcon" src="./assets/statspd_dt.png"></img>
                       <div class="gearTabButtonLabel" data-t>Speed</div>
                     </div>
                   </div>
                   <div class="gearTabLongButton">
                     <div class="gearTabButton clearSubstatsFilterButton" id="clearSubstatsFilter">
-                      <img class="gearTabIcon" id="clearSubstatsFilterIcon" src="./assets/trash.png" style="opacity:0.8"></img>
+                      <img class="gearTabIcon" id="clearSubstatsFilterIcon" src="./assets/trash_dt.png" style="opacity:0.8"></img>
                       <div class="gearTabButtonLabel" data-t>Clear</div>
                     </div>
                   </div>
@@ -1257,7 +1243,7 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabShortButton">
                     <div class="gearTabButton" id="level90Filter">
-                      <!-- <img class="gearTabIcon" src="./assets/statatkpercentdark.png"></img> -->
+                      <!-- <img class="gearTabIcon" src="./assets/statatkpercent_dt.png"></img> -->
                       <div class="gearTabButtonLabel shortLabel">90</div>
                     </div>
                   </div>
@@ -1265,7 +1251,7 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabShortButton">
                     <div class="gearTabButton" id="level88Filter">
-                      <!-- <img class="gearTabIcon" src="./assets/statatkpercentdark.png"></img> -->
+                      <!-- <img class="gearTabIcon" src="./assets/statatkpercent_dt.png"></img> -->
                       <div class="gearTabButtonLabel shortLabel">88</div>
                     </div>
                   </div>
@@ -1273,7 +1259,7 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabShortButton">
                     <div class="gearTabButton" id="level85Filter">
-                      <!-- <img class="gearTabIcon" src="./assets/statatkpercentdark.png"></img> -->
+                      <!-- <img class="gearTabIcon" src="./assets/statatkpercent_dt.png"></img> -->
                       <div class="gearTabButtonLabel shortLabel">85</div>
                     </div>
                   </div>
@@ -1281,7 +1267,7 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabShortButton">
                     <div class="gearTabButton" id="levelUnder85Filter">
-                      <!-- <img class="gearTabIcon" src="./assets/statatkpercentdark.png"></img> -->
+                      <!-- <img class="gearTabIcon" src="./assets/statatkpercent_dt.png"></img> -->
                       <div class="gearTabButtonLabel shortLabel"><85</div>
                     </div>
                   </div>
@@ -1289,7 +1275,7 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabShortButton">
                     <div class="gearTabButton" id="level0Filter">
-                      <!-- <img class="gearTabIcon" src="./assets/statatkpercentdark.png"></img> -->
+                      <!-- <img class="gearTabIcon" src="./assets/statatkpercent_dt.png"></img> -->
                       <div class="gearTabButtonLabel shortLabel">0</div>
                     </div>
                   </div>
@@ -1305,13 +1291,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabShortButton">
                     <div class="gearTabButton" id="plus15Filter">
-                      <!-- <img class="gearTabIcon" src="./assets/statatkpercentdark.png"></img> -->
+                      <!-- <img class="gearTabIcon" src="./assets/statatkpercent_dt.png"></img> -->
                       <div class="gearTabButtonLabel shortLabel">+15</div>
                     </div>
                   </div>
                   <div class="gearTabShortButton">
                     <div class="gearTabButton" id="plus6Filter">
-                      <!-- <img class="gearTabIcon" src="./assets/statatkpercentdark.png"></img> -->
+                      <!-- <img class="gearTabIcon" src="./assets/statatkpercent_dt.png"></img> -->
                       <div class="gearTabButtonLabel shortLabel">+6</div>
                     </div>
                   </div>
@@ -1319,13 +1305,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabShortButton">
                     <div class="gearTabButton" id="plus12Filter">
-                      <!-- <img class="gearTabIcon" src="./assets/statatkpercentdark.png"></img> -->
+                      <!-- <img class="gearTabIcon" src="./assets/statatkpercent_dt.png"></img> -->
                       <div class="gearTabButtonLabel shortLabel">+12</div>
                     </div>
                   </div>
                   <div class="gearTabShortButton">
                     <div class="gearTabButton" id="plus3Filter">
-                      <!-- <img class="gearTabIcon" src="./assets/statatkpercentdark.png"></img> -->
+                      <!-- <img class="gearTabIcon" src="./assets/statatkpercent_dt.png"></img> -->
                       <div class="gearTabButtonLabel shortLabel">+3</div>
                     </div>
                   </div>
@@ -1333,13 +1319,13 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabShortButton">
                     <div class="gearTabButton" id="plus9Filter">
-                      <!-- <img class="gearTabIcon" src="./assets/statatkpercentdark.png"></img> -->
+                      <!-- <img class="gearTabIcon" src="./assets/statatkpercent_dt.png"></img> -->
                       <div class="gearTabButtonLabel shortLabel">+9</div>
                     </div>
                   </div>
                   <div class="gearTabShortButton">
                     <div class="gearTabButton" id="plus0Filter">
-                      <!-- <img class="gearTabIcon" src="./assets/statatkpercentdark.png"></img> -->
+                      <!-- <img class="gearTabIcon" src="./assets/statatkpercent_dt.png"></img> -->
                       <div class="gearTabButtonLabel shortLabel">+0</div>
                     </div>
                   </div>
@@ -1355,7 +1341,7 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton clearAllFilterButton" id="clearAllFilter">
-                      <img class="gearTabIcon" id="clearAllFilterIcon" src="./assets/trash.png" style="opacity:0.8"></img>
+                      <img class="gearTabIcon" id="clearAllFilterIcon" src="./assets/trash_dt.png" style="opacity:0.8"></img>
                       <div class="gearTabButtonLabel" data-t>Clear all</div>
                     </div>
                   </div>
@@ -1363,7 +1349,7 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="duplicateFilter">
-                      <img class="gearTabIcon" id="duplicateFilterIcon" src="./assets/copy.png" style="opacity:0.7"></img>
+                      <img class="gearTabIcon" id="duplicateFilterIcon" src="./assets/copy_dt.png" style="opacity:0.7"></img>
                       <div class="gearTabButtonLabel" data-t>Duplicates</div>
                     </div>
                   </div>
@@ -1379,7 +1365,7 @@ window.jQuery = $;
                 <div class="gearTabFilterLongRow">
                   <div class="gearTabLongButton">
                     <div class="gearTabButton" id="unequippedFilter">
-                      <img class="gearTabIcon" id="unequippedFilterIcon" src="./assets/unequipped.png" style="opacity:1"></img>
+                      <img class="gearTabIcon" id="unequippedFilterIcon" src="./assets/unequipped_dt.png" style="opacity:1"></img>
                       <div class="gearTabButtonLabel" data-t>Unequipped</div>
                     </div>
                   </div>

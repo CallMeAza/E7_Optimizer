@@ -449,24 +449,6 @@ async function recalculateFilters(index) {
 }
 
 module.exports = {
-    toggleDarkMode(enabled) {
-        if (enabled) {
-            gradient = darkGradient;
-        } else {
-            gradient = lightGradient;
-        }
-
-        try {
-            for (var multiHero of multiOptimizerHeroes) {
-                if (multiHero && multiHero.grid) {
-                    multiHero.grid.gridOptions.api.refreshView()
-                }
-            }
-        } catch (e) {
-
-        }
-    },
-
     initialize: async () => {
               initializeBlank(0)
 
@@ -638,12 +620,6 @@ const tinygradient = require('tinygradient');
 const colorPicker = require('../colorPicker');
 
 
-var lightGradient = {gradient:tinygradient([
-    {color: '#F5A191', pos: 0}, // red
-    {color: '#ffffe5', pos: 0.4},
-    {color: '#77e246', pos: 1} // green
-])};
-
 var darkGradient = colorPicker.getColors();
 // var darkGradient = {gradient:tinygradient([
 //     {color: '#5A1A06', pos: 0}, // red
@@ -651,7 +627,7 @@ var darkGradient = colorPicker.getColors();
 //     {color: '#38821F', pos: 1} // green
 // ])};
 
-var gradient = lightGradient;
+var gradient = darkGradient;
 
 function columnGradientProvider(index) {
     function columnGradient(params) {

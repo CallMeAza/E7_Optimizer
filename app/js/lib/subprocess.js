@@ -16,6 +16,14 @@ var errors = "";
 var killed = false;
 var initialized = false;
 
+const JAVA8_DEFAULT_PATH = 'C:\\Java\\jdk-8\\bin\\java.exe';
+
+function getJavaCommand() {
+    if (process.env.E7_JAVA) return process.env.E7_JAVA;
+    if (process.platform === 'win32' && fs.existsSync(JAVA8_DEFAULT_PATH)) return JAVA8_DEFAULT_PATH;
+    return 'java';
+}
+
 const defaultJavaError = `Unable to load Java. Please check that you have the <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#installing-the-app'>64-bit version of Java 8</a> installed and restart your computer. If you already have Java installed, follow this guide to <a href='https://www.geeksforgeeks.org/how-to-set-java-path-in-windows-and-linux/amp/'>set your Java path.</a>`;
 
 module.exports = {
@@ -67,7 +75,7 @@ module.exports = {
         var maxRamGb = parseInt(Settings.parseNumberValue('settingMaxRamGb') || 6);
 
         // child = spawn('java', ['-jar', '-XX:MaxRAMFraction=1', `"${Files.getDataPath() + '/jar/backend.jar'}"`], {
-        child = spawn('java', ['-jar', `-Xmx${maxRamGb}G`, `"${Files.getDataPath() + '/jar/backend.jar'}"`], {
+        child = spawn(getJavaCommand(), ['-jar', `-Xmx${maxRamGb}G`, `"${Files.getDataPath() + '/jar/backend.jar'}"`], {
             shell: true, stdio: ['pipe', 'pipe', 'pipe'], detached: false
         })
         pid = child.pid;
@@ -175,7 +183,7 @@ module.exports = {
 }
 
 function javaversion(callback) {
-    var spawn = require('child_process').spawn('java', ['-version']);
+    var spawn = require('child_process').spawn(getJavaCommand(), ['-version']);
 
     spawn.on('error', function(err){
         return callback(err, null);

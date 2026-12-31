@@ -149,6 +149,7 @@ const createWindow = async () => {
 
   mainWindow = new BrowserWindow({
     show: false,
+    backgroundColor: '#212529',
     width: 1400,
     height: 1000,
     icon: getAssetPath('icon.png'),

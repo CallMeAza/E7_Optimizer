@@ -1,12 +1,6 @@
 const tinygradient = require('tinygradient');
 const colorPicker = require('../colorPicker');
 
-var lightGradient = {gradient:tinygradient([
-    {color: '#F5A191', pos: 0}, // red
-    {color: '#ffffe5', pos: 0.5},
-    {color: '#77e246', pos: 1} // green
-])};
-
 var darkGradient = colorPicker.getColors();
 // var darkGradient = tinygradient([
 //     {color: '#5A1A06', pos: 0}, // red
@@ -14,7 +8,7 @@ var darkGradient = colorPicker.getColors();
 //     {color: '#38821F', pos: 1} // green
 // ]);
 
-var gradient = lightGradient;
+var gradient = darkGradient;
 
 global.heroesGrid = null;
 global.buildsGrid = null;
@@ -24,20 +18,6 @@ var selectedBuildNode = null;
 var currentAggregate = {};
 
 module.exports = {
-
-    toggleDarkMode(enabled) {
-        if (enabled) {
-            gradient = darkGradient;
-        } else {
-            gradient = lightGradient;
-        }
-
-        try {
-            buildsGrid.gridOptions.api.refreshView()
-        } catch (e) {
-
-        }
-    },
 
     initialize: () => {
         if (i18next.language == 'zh') {

@@ -2,9 +2,6 @@ const stringSimilarity = require('string-similarity');
 const tinygradient = require('tinygradient');
 const colorPicker = require('../colorPicker');
 
-var lightGradient = {gradient:tinygradient('#ffffff', '#8fed78')};
-var lightScoreGradient = {gradient:tinygradient('#ffa8a8', '#ffffe5', '#8fed78')};
-
 var darkGradient = colorPicker.get2Colors();
 // var darkGradient = tinygradient('#5A1A06', '#38821F');//Item Grid: Values
 var darkScoreGradient = tinygradient('#5A1A06', '#343127', '#38821F'); //Not used?
@@ -15,8 +12,8 @@ var darkScoreGradient2 = colorPicker.getColors();
 //     {color: '#38821F', pos: 1} // green
 // ]); //Item Grid: Score
 
-var gradient = lightGradient;
-var scoreGradient = lightScoreGradient;
+var gradient = darkGradient;
+var scoreGradient = darkScoreGradient2;
 
 
 global.itemsGrid = null;
@@ -29,22 +26,6 @@ module.exports = {
             response = await Api.getItemById(selectedCell.id);
             selectedCell = response.item;
             module.exports.redraw();
-        }
-    },
-
-    toggleDarkMode(enabled) {
-        if (enabled) {
-            gradient = darkGradient;
-            scoreGradient = darkScoreGradient2;
-        } else {
-            gradient = lightGradient;
-            scoreGradient = lightScoreGradient;
-        }
-
-        try {
-            itemsGrid.gridOptions.api.refreshView()
-        } catch (e) {
-
         }
     },
 

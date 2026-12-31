@@ -106,11 +106,11 @@ module.exports = {
     },
 
     getAssetsByStat: () => {
-        return assetsByStat;
+        return assetsByStatDt;
     },
 
     getAssetByStat: (stat) => {
-        return DarkMode.isDark() ? assetsByStatDt[stat] : assetsByStat[stat];
+        return assetsByStatDt[stat];
     },
 
     getAssetsByGear: () => {
@@ -147,30 +147,30 @@ module.exports = {
         return './assets/blackx.png';
     },
     getLock: () => {
-        return DarkMode.isDark() ? './assets/lock_dt.png' : './assets/lock.png';
+        return './assets/lock_dt.png';
     },
     getEdit: () => {
-        return DarkMode.isDark() ? './assets/edit_dt.png' : './assets/edit.png';
+        return './assets/edit_dt.png';
     },
     getMagnify: () => {
-        return DarkMode.isDark() ? './assets/magnify_dt.png' : './assets/magnify.png';
+        return './assets/magnify_dt.png';
     },
     getLocate: () => {
-        return DarkMode.isDark() ? './assets/locate_dt.png' : './assets/locate.png';
+        return './assets/locate_dt.png';
     },
     getReforge: () => {
-        return DarkMode.isDark() ? './assets/reforge_dt.png' : './assets/reforge.png';
+        return './assets/reforge_dt.png';
     },
     getStar: () => {
-        return DarkMode.isDark() ? './assets/star_dt.png' : './assets/star.png';
+        return './assets/star_dt.png';
     },
     getCopy: () => {
-        return DarkMode.isDark() ? './assets/copy_dt.png' : './assets/copy.png';
+        return './assets/copy_dt.png';
     },
     getCycle: () => {
-        return DarkMode.isDark() ? './assets/cycle_dt.png' : './assets/cycle.png';
+        return './assets/cycle_dt.png';
     },
     getStorage: () => {
-        return DarkMode.isDark() ? './assets/bag_dt.png' : './assets/bag.png';
+        return './assets/bag_dt.png';
     },
 }

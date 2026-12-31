@@ -72,7 +72,6 @@ module.exports = {
 
         $('#optionsExcludeGearFrom').change(module.exports.saveSettings)
         $('#optionsEnhanceLimit').change(module.exports.saveSettings)
-        $('#darkSlider').change(module.exports.saveSettings)
 
         for (var id of settingsIds) {
             document.getElementById(id).addEventListener('change', (event) => {
@@ -134,7 +133,6 @@ module.exports = {
             settingDefaultPath: defaultPath,
             settingExcludeEquipped: [],
             settingEnhanceLimit: 0,
-            settingDarkMode: true,
             settingArchetypes: GearRating.getDefaultArchetypes(),
             settingUseLocalCache: true,
             settingDefaultUseReforgedStats: true,
@@ -251,11 +249,6 @@ module.exports = {
             settings.settingLocatorWidth = 5;
         }
 
-        if (settings.settingDarkMode) {
-            document.getElementById('darkSlider').checked = true;
-            DarkMode.toggle();
-        }
-
         if (settings.settingExcludeEquipped && Array.isArray(settings.settingExcludeEquipped)) {
             // Check if multipleSelect is initialized before using it
             try {
@@ -348,7 +341,6 @@ module.exports = {
             settingDefaultPath: pathOverride ? pathOverride : defaultPath,
             settingExcludeEquipped: $('#optionsExcludeGearFrom').multipleSelect('getSelects'),
             settingEnhanceLimit: $('#optionsEnhanceLimit').multipleSelect('getSelects'),
-            settingDarkMode: document.getElementById('darkSlider').checked,
             settingVersion: Updater.getCurrentVersion(),
             settingArchetypes: GearRating.getArchetypes(),
             settingBackgroundColor: document.getElementById('backgroundColorPicker').value,

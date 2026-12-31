@@ -2,8 +2,16 @@ var heroesByName = {};
 var artifactsByName = {};
 var eesByName = {};
 
-var HERO_CACHE = "http://e7-optimizer-game-data.s3-accelerate.amazonaws.com/herodata.json?";
-var ARTIFACT_CACHE = "http://e7-optimizer-game-data.s3-accelerate.amazonaws.com/artifactdata.json?";
+// Remote data caches, tried in order: AWS first, Azure as fallback
+const HERO_CACHE_URLS = [
+    "http://e7-optimizer-game-data.s3-accelerate.amazonaws.com/herodata.json?",
+    "https://fribbels-epic-7-optimizer-cn.azurewebsites.net/data/cache/herodata.json?",
+];
+const ARTIFACT_CACHE_URLS = [
+    "http://e7-optimizer-game-data.s3-accelerate.amazonaws.com/artifactdata.json?",
+    "https://fribbels-epic-7-optimizer-cn.azurewebsites.net/data/cache/artifactdata.json?",
+];
+const FETCH_TIMEOUT_MS = 10000;
 
 global.TEST = false
 
@@ -60,36 +68,6 @@ function convertHeroImageUrls(heroData) {
     return converted;
 }
 
-function UrlExists(url, cb){
-    jQuery.ajax({
-        url:      url,
-        dataType: 'text',
-        type:     'GET',
-        complete:  function(xhr){
-            if(typeof cb === 'function')
-               cb.apply(this, [xhr.status]);
-        }
-    });
-}
-
-try {
-    if (!(Settings && Settings.getUseLocalCache && Settings.getUseLocalCache())) if (!(Settings && Settings.getUseLocalCache && Settings.getUseLocalCache())) UrlExists('http://e7-optimizer-game-data.s3-accelerate.amazonaws.com/herodata.json?', function(status) {
-        if(status === 200) {
-           // file was found
-           console.log('Amazon is available, using aws');
-           HERO_CACHE = "http://e7-optimizer-game-data.s3-accelerate.amazonaws.com/herodata.json?";
-           ARTIFACT_CACHE = "http://e7-optimizer-game-data.s3-accelerate.amazonaws.com/artifactdata.json?";
-        } else {
-           // file not found
-           console.log('Amazon is not available, using Azure');
-           HERO_CACHE = "https://fribbels-epic-7-optimizer-cn.azurewebsites.net/data/cache/herodata.json?";
-           ARTIFACT_CACHE = "https://fribbels-epic-7-optimizer-cn.azurewebsites.net/data/cache/artifactdata.json?";
-        }
-    });
-} catch (e) {
-    console.log("Error checking url, using aws", e);
-}
-
 module.exports = {
 
     initialize: async () => {
@@ -127,11 +105,13 @@ module.exports = {
                 const heroOverride = JSON.parse(await Files.readFileSync(Files.getDataPath() + "/cache/herodata.json"));
                 heroesByName = heroOverride;
             } else {
-                const heroOverride = await fetchCache(HERO_CACHE);
-                heroesByName = heroOverride;
+                try {
+                    heroesByName = await fetchWithFallback(HERO_CACHE_URLS);
+                    console.log("Loaded " + Object.keys(heroesByName).length + " heroes from remote cache");
+                } catch (e) {
+                    console.error("Unable to fetch hero data from remote, using local cache", e);
+                }
             }
-            console.warn("HERO OVERRIDES")
-            console.warn(heroesByName)
         } catch (e) {
             console.error(e)
         }
@@ -146,11 +126,13 @@ module.exports = {
                 const artifactOverride = JSON.parse(await Files.readFileSync(Files.getDataPath() + "/cache/artifactdata.json"));
                 artifactsByName = artifactOverride;
             } else {
-                const artifactOverride = await fetchCache(ARTIFACT_CACHE);
-                artifactsByName = artifactOverride;
+                try {
+                    artifactsByName = await fetchWithFallback(ARTIFACT_CACHE_URLS);
+                    console.log("Loaded " + Object.keys(artifactsByName).length + " artifacts from remote cache");
+                } catch (e) {
+                    console.error("Unable to fetch artifact data from remote, using local cache", e);
+                }
             }
-            console.warn("ARTIFACT OVERRIDES")
-            console.warn(artifactsByName)
         } catch (e) {
             console.error(e)
         }
@@ -321,21 +303,47 @@ module.exports = {
     },
 }
 
+async function fetchWithFallback(urls) {
+    let lastError;
+    for (const url of urls) {
+        try {
+            return await fetchCache(url);
+        } catch (e) {
+            lastError = e;
+            console.warn("Failed to fetch from " + url + ": " + e.message);
+        }
+    }
+    throw lastError;
+}
+
 async function fetchCache(url) {
     console.log("Fetching from url: " + url);
     var myHeaders = new Headers();
     myHeaders.append('pragma', 'no-cache');
     myHeaders.append('cache-control', 'no-cache');
 
-    const response = await fetch(url, {
-        method: 'GET',
-        headers: myHeaders,
-    });
-    const text = await response.text();
-    const json = JSON.parse(text);
-    console.log("Finished fetching from url: " + url);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+    try {
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: myHeaders,
+            signal: controller.signal,
+        });
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status + " " + response.statusText);
+        }
+        const text = await response.text();
+        const json = JSON.parse(text);
+        if (!json || typeof json !== 'object' || Array.isArray(json)) {
+            throw new Error("Invalid cache data");
+        }
+        console.log("Finished fetching from url: " + url);
 
-    return json;
+        return json;
+    } finally {
+        clearTimeout(timeout);
+    }
 }
 
 function manualFetchData() {
