@@ -1391,6 +1391,9 @@ async function submitOptimizationRequest() {
         $('#searchedPermutationsNum').text(searchedStr);
         $('#resultsFoundNum').text(resultsStr);
         OptimizerGrid.reloadData();
+        if (global.GpuStatus) {
+            GpuStatus.refresh();
+        }
         console.log("REFRESHED");
     });
 }

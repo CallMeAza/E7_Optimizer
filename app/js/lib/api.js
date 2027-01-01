@@ -145,6 +145,10 @@ module.exports = {
         return post('/optimization/inProgress');
     },
 
+    getGpuStatus: async () => {
+        return post('/system/getGpuStatus', {});
+    },
+
     getAllItems: async () => {
         return post('/items/getAllItems');
     },

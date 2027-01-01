@@ -57,7 +57,8 @@ import java.util.stream.Collectors;
 public class OptimizationRequestHandler extends RequestHandler implements HttpHandler {
 
     public static int SETTING_MAXIMUM_RESULTS = 5_000_000;
-    public static boolean SETTING_GPU = true;
+    public static volatile boolean SETTING_GPU = true;
+    private static final long GPU_MIN_PERMUTATIONS = 20_000_000L;
 
     private final BaseStatsDb baseStatsDb;
     private final Map<String, OptimizationDb> optimizationDbs;
@@ -70,7 +71,14 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
     private AtomicLong searchedCounter = new AtomicLong(0);
     private AtomicLong resultsCounter = new AtomicLong(0);
 
-    private boolean canUseGpu = true;
+    private volatile boolean canUseGpu = false;
+    private volatile boolean gpuDetected = false;
+    private volatile boolean gpuDetectionPending = false;
+    private volatile boolean lastOptimizationUsedGpu = false;
+    private volatile boolean hasOptimizationRun = false;
+    private int gpuDetectionGeneration = 0;
+    private String gpuDeviceName = "";
+    private String gpuStatusMessage = "Waiting for GPU detection";
 
     public static final int SET_COUNT = 24;
     public static final int ARG_COUNT = 17;
@@ -137,51 +145,107 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         }
     }
 
-    public void configureGpu(final boolean gpuEnabled) {
+    public synchronized void configureGpu(final boolean gpuEnabled) {
         System.out.println("GPU acceleration enabled: " + gpuEnabled);
         OptimizationRequestHandler.SETTING_GPU = gpuEnabled;
+        final int generation = ++gpuDetectionGeneration;
 
-        if (gpuEnabled) {
+        if (!gpuEnabled) {
+            canUseGpu = false;
+            gpuDetected = false;
+            gpuDetectionPending = false;
+            gpuStatusMessage = "GPU acceleration disabled in settings";
+            return;
+        }
+
+        canUseGpu = false;
+        gpuDetected = false;
+        gpuDetectionPending = true;
+        gpuDeviceName = "";
+        gpuStatusMessage = "Detecting OpenCL GPU...";
+
+        final Thread detectionThread = new Thread(() -> detectGpu(generation), "e7-gpu-detection");
+        detectionThread.setDaemon(true);
+        detectionThread.start();
+    }
+
+    private void detectGpu(final int generation) {
+        boolean detected = false;
+        boolean ready = false;
+        long deviceId = -1;
+        String deviceName = "";
+        String message = "No OpenCL GPU detected";
+
+        try {
             final Device device = KernelManager.instance().bestDevice();
-            Main.BEST_DEVICE_ID = device.getDeviceId();
+            if (device == null) {
+                message = "No OpenCL GPU detected";
+            } else {
+                deviceId = device.getDeviceId();
+                deviceName = String.valueOf(device);
+                System.out.println(device.getType());
 
-            System.out.println(KernelManager.instance().bestDevice().getType());
-
-
-            ExecutorService t = Executors.newFixedThreadPool(1);
-            t.execute(() -> {
-                try {
-                    final boolean isIntel = KernelManager
-                            .instance()
-                            .bestDevice()
-                            .toString()
-                            .toLowerCase()
-                            .contains("intel");
-                    if (isIntel) {
-                        System.out.println("Disabling GPU acceleration: Intel card detected");
-                        canUseGpu = false;
-                        return;
-                    }
-
+                if (deviceName.toLowerCase(Locale.ROOT).contains("intel")) {
+                    System.out.println("Disabling GPU acceleration: Intel card detected");
+                    message = "Intel GPU is not supported";
+                } else {
                     final Kernel testKernel = new Kernel() {
                         @Override
                         public void run() {
-
                         }
                     };
-                    if (!testKernel.isRunningCL()) {
-                        System.out.println("Disabling GPU acceleration: Non CL device detected");
-                        canUseGpu = false;
-                        return;
+                    boolean runningCl = false;
+                    try {
+                        runningCl = testKernel.isRunningCL();
+                    } finally {
+                        try {
+                            testKernel.dispose();
+                        } catch (final Exception ignored) {
+                        }
                     }
-                    testKernel.dispose();
 
-                } catch (final Exception e) {
-                    canUseGpu = false;
-                    System.out.println("Error detecting GPU");
+                    if (runningCl) {
+                        detected = true;
+                        ready = true;
+                        message = "GPU acceleration active";
+                    } else {
+                        System.out.println("Disabling GPU acceleration: Non CL device detected");
+                        message = "No OpenCL runtime detected";
+                    }
                 }
-            });
+            }
+        } catch (final Exception e) {
+            System.out.println("Error detecting GPU: " + e);
+            message = "GPU detection failed: " + e.getMessage();
         }
+
+        synchronized (this) {
+            if (generation != gpuDetectionGeneration || !SETTING_GPU) {
+                return;
+            }
+            if (detected) {
+                Main.BEST_DEVICE_ID = deviceId;
+            }
+            canUseGpu = ready;
+            gpuDetected = detected;
+            gpuDetectionPending = false;
+            gpuDeviceName = deviceName;
+            gpuStatusMessage = message;
+        }
+    }
+
+    public synchronized Map<String, Object> getGpuStatus() {
+        final Map<String, Object> status = new LinkedHashMap<>();
+        status.put("enabled", SETTING_GPU);
+        status.put("detected", gpuDetected);
+        status.put("ready", SETTING_GPU && gpuDetected && canUseGpu);
+        status.put("detecting", gpuDetectionPending);
+        status.put("device", gpuDeviceName);
+        status.put("message", gpuStatusMessage);
+        status.put("lastOptimizationUsedGpu", lastOptimizationUsedGpu);
+        status.put("hasOptimizationRun", hasOptimizationRun);
+        status.put("minPermutations", GPU_MIN_PERMUTATIONS);
+        return status;
     }
 
     public OptimizationRequestHandler(final BaseStatsDb baseStatsDb,
@@ -529,6 +593,8 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         }
 
         inProgress = true;
+        lastOptimizationUsedGpu = false;
+        hasOptimizationRun = true;
         final HeroStats base = baseStatsDb.getBaseStatsByName(request.hero.name, request.hero.getStars());
         System.out.println("Started optimization request");
         addCalculatedFields(request);
@@ -655,7 +721,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
 //        System.out.println("multis");
 //        System.out.println(request.damageMultipliers.toString());
 
-        if (SETTING_GPU && canUseGpu && maxPerms >= 20_000_000) {
+        if (SETTING_GPU && canUseGpu && maxPerms >= GPU_MIN_PERMUTATIONS) {
             // GPU Optimize
 
             final int max = GPU_CHUNK_SIZE;
@@ -788,6 +854,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                     final long executeStartNanos = System.nanoTime();
                     try {
                         kernel.execute(range);
+                        lastOptimizationUsedGpu = true;
                         final long executeEndNanos = System.nanoTime();
                         if (GPU_EXPLICIT_BUFFERS) {
                             kernel.get(gpuPassBits);

@@ -5,6 +5,7 @@ import com.fribbels.core.StatCalculator;
 import com.fribbels.request.BuildsRequest;
 import com.fribbels.request.HeroesRequest;
 import com.fribbels.request.SetSettingsRequest;
+import com.google.gson.Gson;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import org.apache.commons.io.IOUtils;
@@ -13,6 +14,8 @@ import java.io.IOException;
 import java.io.OutputStream;
 
 public class SystemRequestHandler extends RequestHandler implements HttpHandler {
+
+    private static final Gson GSON = new Gson();
 
     @Override
     public void handle(final HttpExchange exchange) throws IOException {
@@ -28,6 +31,9 @@ public class SystemRequestHandler extends RequestHandler implements HttpHandler 
                 case "/system/setSettings":
                     final SetSettingsRequest setSettingsRequest = parseRequest(exchange, SetSettingsRequest.class);
                     sendResponse(exchange, setSettings(setSettingsRequest));
+                    return;
+                case "/system/getGpuStatus":
+                    sendResponse(exchange, GSON.toJson(OptimizationRequestHandler.instance.getGpuStatus()));
                     return;
 
                 default:

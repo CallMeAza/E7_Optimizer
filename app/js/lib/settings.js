@@ -317,7 +317,15 @@ module.exports = {
         }
 
         $('#selectDefaultFolderSubmitOutputText').text(settings.settingDefaultPath || defaultPath);
-        Api.setSettings(settings);
+        Api.setSettings(settings).then(() => {
+            if (global.GpuStatus) {
+                GpuStatus.refresh();
+            }
+        }).catch(() => {
+            if (global.GpuStatus) {
+                GpuStatus.refresh();
+            }
+        });
     },
 
     saveSettings: async () => {
@@ -377,6 +385,14 @@ module.exports = {
         if (Files.isMac()) {
             settings.settingGpu = false;
         }
-        Api.setSettings(settings);
+        Api.setSettings(settings).then(() => {
+            if (global.GpuStatus) {
+                GpuStatus.refresh();
+            }
+        }).catch(() => {
+            if (global.GpuStatus) {
+                GpuStatus.refresh();
+            }
+        });
     },
 }

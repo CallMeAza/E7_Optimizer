@@ -60,6 +60,7 @@ global.ModificationFilter = require('./modificationFilter');
 global.Subprocess = require('./subprocess');
 global.Selectors = require('./selectors');
 global.Settings = require('./settings');
+global.GpuStatus = require('./gpuStatus');
 global.ForceFilter = require('./forceFilter');
 global.PriorityFilter = require('./priorityFilter');
 global.ZarrocConverter = require('./zarrocConverter');
@@ -114,6 +115,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         Dialog.initialize();
         Selectors.initialize();
         await Settings.initialize();
+        GpuStatus.initialize();
         await HeroData.initialize();
 
         ZarrocConverter.initialize();
