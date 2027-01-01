@@ -102,7 +102,7 @@ jobs:
         if: inputs.platform == 'windows'
         uses: actions/upload-artifact@v4
         with:
-          name: offline-windows
+          name: e7_optimizer
           path: release/win-unpacked/**
           if-no-files-found: error
           retention-days: 14
