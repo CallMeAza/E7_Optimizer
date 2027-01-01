@@ -287,9 +287,9 @@ async function finishedReading(data, scanType) {
 
         if (data.length == 0) {
             if (Files.isMac()) {
-                Dialog.htmlError("The scanner did not find any data. Please check that you have <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#using-the-auto-importer'>Python and Wireshark installed</a> correctly, then try again.")
+                Dialog.htmlError("The scanner did not find any data. Please check that you have <a href='https://github.com/CallMeAza/E7_Optimizer#using-the-auto-importer'>Python and Wireshark installed</a> correctly, then try again.")
             } else {
-                Dialog.htmlError("The scanner did not find any data. Please check that you have <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#using-the-auto-importer'>Python and Npcap installed</a> correctly, then try again.")
+                Dialog.htmlError("The scanner did not find any data. Please check that you have <a href='https://github.com/CallMeAza/E7_Optimizer#using-the-auto-importer'>Python and Npcap installed</a> correctly, then try again.")
             }
             document.querySelectorAll('[id=loadFromGameExportOutputText]').forEach(x => x.value = i18next.t("The scanner did not find any data."));
             return;
@@ -342,13 +342,13 @@ No items were found during the scan. This can happen due to network compatibilit
         } else {
             document.querySelectorAll('[id=loadFromGameExportOutputText]').forEach(x => x.value = i18next.t("Item reading failed, please try again."));
             Notifier.error("Failed reading items, please try again.");
-            Dialog.htmlError("Scanner found data, but could not read the gear. Try following the scan instructions again, or visit the <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#contact-me'>Discord server</a> for help.")
+            Dialog.htmlError("Scanner found data, but could not read the gear. Try following the scan instructions again, or visit the <a href='https://github.com/CallMeAza/E7_Optimizer#contact-me'>Discord server</a> for help.")
         }
     } catch (e) {
         console.error("Failed reading items, please try again " + e);
         console.trace();
         document.querySelectorAll('[id=loadFromGameExportOutputText]').forEach(x => x.value = i18next.t("Item reading failed, please try again."));
-        Dialog.htmlError(i18next.t("Unexpected error while scanning items. Please check that you have <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#using-the-auto-importer'>Python and Wireshark installed</a> correctly, then try again. Error: ") + e);
+        Dialog.htmlError(i18next.t("Unexpected error while scanning items. Please check that you have <a href='https://github.com/CallMeAza/E7_Optimizer#using-the-auto-importer'>Python and Wireshark installed</a> correctly, then try again. Error: ") + e);
     }
 }
 
@@ -551,7 +551,7 @@ module.exports = {
             console.log("Stop scanning")
             scannerChild.stdin.write('END\n');
         } catch (e) {
-            Dialog.htmlError(i18next.t("Unexpected error while scanning items. Please check that you have <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#using-the-auto-importer'>Python and Wireshark installed</a> correctly, then try again. Error: ") + e);
+            Dialog.htmlError(i18next.t("Unexpected error while scanning items. Please check that you have <a href='https://github.com/CallMeAza/E7_Optimizer#using-the-auto-importer'>Python and Wireshark installed</a> correctly, then try again. Error: ") + e);
         }
     }
 }

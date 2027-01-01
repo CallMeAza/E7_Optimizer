@@ -1,24 +1,31 @@
+const fs = require('fs');
 const remote = require('@electron/remote');
 const dialog = remote.dialog;
 const currentWindow = remote.getCurrentWindow();
-
-const documentsPath = remote.app.getPath('documents');
-const savesFolder = documentsPath + '/FribbelsOptimizerSaves';
-
-// const defaultPath = Files.isMac() ?
-//                     (Files.getDataPath() + "/saves/").replace(/\//g, "/") :
-//                     (Files.getDataPath() + "/saves/").replace(/\//g, "\\");
-const defaultPath = savesFolder;
+const legacyAutoSavePath = remote.app.getPath('documents') + '/FribbelsOptimizerSaves/autosave.json';
 
 module.exports = {
 
     createFolder: () => {
-        Files.createFolder(savesFolder);
+        Files.createConfigFolder();
+        const autoSavePath = Files.path(Files.getConfigPath() + '/autosave.json');
+        if (!fs.existsSync(autoSavePath)) {
+            const legacyPath = Files.path(legacyAutoSavePath);
+            try {
+                if (fs.existsSync(legacyPath)) {
+                    fs.copyFileSync(legacyPath, autoSavePath);
+                    return;
+                }
+            } catch (e) {
+                console.warn('Unable to migrate legacy autosave', e);
+            }
+            Files.saveFile(autoSavePath, '{"heroes":[],"items":[]}');
+        }
     },
 
     autoSave: async () => {
         module.exports.createFolder();
-        module.exports.saveData(Settings.getDefaultPath() + '/autosave.json');
+        module.exports.saveData(Files.getConfigPath() + '/autosave.json');
     },
 
     saveData: async (filename) => {
@@ -37,12 +44,12 @@ module.exports = {
 
             return data;
         } catch (e) {
-            Dialog.error("Unable to save file. Please try disabling your antivirus, or add the app as an exception, then restarting the app in admin mode. Check if your saves folder is under OneDrive on the Settings tab, and if so, change it to somewhere else.")
+            Dialog.error("Unable to save file. Please try disabling your antivirus, or add the app as an exception, then restarting the app in admin mode. Make sure the app folder and the selected export folder are writable.")
         }
     },
 
     loadAutoSave: async () => {
-        const autoSavePath = Settings.getDefaultPath() + '/autosave.json';
+        const autoSavePath = Files.getConfigPath() + '/autosave.json';
 
         console.warn("Loading autosave: " + autoSavePath);
 

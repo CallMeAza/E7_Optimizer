@@ -1,4 +1,4 @@
-// Exercise the real Fribbels heroData module with all network entry points denied.
+// Exercise the real E7 Optimizer heroData module with all network entry points denied.
 const fs = require('fs');
 const path = require('path');
 const { fileURLToPath } = require('url');

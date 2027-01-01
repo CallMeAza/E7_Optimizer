@@ -10,9 +10,9 @@
  */
 import 'core-js/stable';
 import 'regenerator-runtime/runtime';
+import fs from 'fs';
 import path from 'path';
 import { app, BrowserWindow, ipcMain, Menu, MenuItem } from 'electron';
-import { autoUpdater } from 'electron-updater';
 import log from 'electron-log';
 const remoteMain = require("@electron/remote/main");
 // import MenuBuilder from './menu';
@@ -20,9 +20,30 @@ const remoteMain = require("@electron/remote/main");
 const isMac = process.platform === 'darwin'
 var closed = false;
 
+// Keep Electron's runtime data (logs, caches, local storage) inside the portable app folder.
+const getPortableRoot = () => {
+  if (!app.isPackaged) {
+    return path.resolve(app.getAppPath(), '..');
+  }
+  if (process.platform === 'darwin') {
+    return path.resolve(app.getAppPath(), '../..');
+  }
+  return path.dirname(app.getPath('exe'));
+};
+
+const portableConfigPath = path.join(getPortableRoot(), 'config');
+const electronUserDataPath = path.join(portableConfigPath, 'electron');
+try {
+  fs.mkdirSync(electronUserDataPath, { recursive: true });
+  app.setPath('userData', electronUserDataPath);
+  log.transports.file.resolvePath = () => path.join(electronUserDataPath, 'logs', 'main.log');
+} catch (e) {
+  console.warn('Unable to use portable config folder', e);
+}
+
 // Match build.appId
-app.setAppUserModelId("fribbelse7optimizer");
-app.setAsDefaultProtocolClient('fribbelse7optimizer');
+app.setAppUserModelId("com.e7optimizer.app");
+app.setAsDefaultProtocolClient('e7optimizer');
 
 const template = [
    {
@@ -86,7 +107,7 @@ const template = [
           label: 'Learn More',
           click: async () => {
             const { shell } = require('electron')
-            await shell.openExternal('https://github.com/fribbels/Fribbels-Epic-7-Optimizer')
+            await shell.openExternal('https://github.com/CallMeAza/E7_Optimizer')
           }
         }
       ]
@@ -96,15 +117,7 @@ const template = [
 const menu = Menu.buildFromTemplate(template)
 Menu.setApplicationMenu(menu)
 
-export default class AppUpdater {
-  constructor() {
-    log.transports.file.level = 'info';
-    autoUpdater.logger = log;
-    autoUpdater.allowDowngrade = true;
-    autoUpdater.checkForUpdatesAndNotify();
-  }
-}
-
+// Automatic updates are disabled for this offline portable build.
 console.log("main.dev.ts");
 
 let mainWindow = null;
@@ -148,6 +161,7 @@ const createWindow = async () => {
   };
 
   mainWindow = new BrowserWindow({
+    title: 'E7 Optimizer',
     show: false,
     backgroundColor: '#212529',
     width: 1400,
@@ -215,24 +229,8 @@ const createWindow = async () => {
     }
   });
 
-  mainWindow.once("ready-to-show", () => {
-    autoUpdater.checkForUpdatesAndNotify();
-  });
-
-
   // const menuBuilder = new MenuBuilder(mainWindow);
   // menuBuilder.buildMenu();
-
-  // Remove this if your app does not use auto updates
-  // eslint-disable-next-line
-
-  new AppUpdater();
-
-  require('update-electron-app')({
-    repo: 'fribbels/Fribbels-Epic-7-Optimizer',
-    updateInterval: '5 minutes',
-    // logger: require('electron-log')
-  })
 };
 
 /**
@@ -265,31 +263,3 @@ ipcMain.on('app_version', (event) => {
 });
 
 
-ipcMain.on('test', async (event) => {
-  const updates = await autoUpdater.checkForUpdates()
-  console.log("TEST UPDATES")
-  console.log(updates)
-  event.sender.send('test', JSON.stringify(updates));
-});
-
-ipcMain.on('check', async (event) => {
-  const updates = await autoUpdater.checkForUpdatesAndNotify()
-  console.log(updates)
-  event.sender.send('check', updates);
-});
-
-ipcMain.on('restart_app', () => {
-  autoUpdater.quitAndInstall();
-});
-
-autoUpdater.on('update-available', (data) => {
-  mainWindow.webContents.send('update_available');
-});
-autoUpdater.on('update-downloaded', (data) => {
-  console.log("DOWNLOADED");
-  console.log(data);
-  mainWindow.webContents.send('update_downloaded', data);
-});
-autoUpdater.on('update-not-available', () => {
-  mainWindow.webContents.send('update_not_available');
-});

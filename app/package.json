@@ -1,9 +1,9 @@
 {
-  "name": "FribbelsE7Optimizer",
-  "productName": "Fribbels E7 Optimizer",
+  "name": "e7-optimizer",
+  "productName": "E7 Optimizer",
   "author": {
-    "name": "Fribbels",
-    "url": "https://github.com/fribbels/Fribbels-Epic-7-Optimizer"
+    "name": "E7 Optimizer",
+    "url": "https://github.com/CallMeAza/E7_Optimizer"
   },
   "version": "1.12.12-offline",
   "description": "Epic 7 Gear Optimizer",

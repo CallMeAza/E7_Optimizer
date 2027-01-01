@@ -1,12 +1,12 @@
+const fs = require('fs');
 const remote = require('@electron/remote');
 const dialog = remote.dialog
 const currentWindow = remote.getCurrentWindow();
-const documentsPath = remote.app.getPath('documents');
-const savesFolder = documentsPath + '/FribbelsOptimizerSaves';
-
-const defaultPath = savesFolder;
-
-const settingsPath = defaultPath + "/settings.ini";
+// Default folder for manual save/load and gear export dialogs. Exports are always chosen by the user.
+const defaultPath = remote.app.getPath('documents');
+const legacySavesFolder = defaultPath + '/FribbelsOptimizerSaves';
+const configPath = Files.getConfigPath();
+const settingsPath = configPath + "/settings.ini";
 var pathOverride;
 
 var excludeSelects = [];
@@ -97,7 +97,7 @@ module.exports = {
             const path = Files.path(filenames[0]);
             pathOverride = path;
             module.exports.saveSettings();
-            $('#selectDefaultFolderSubmitOutputText').text(`New saves folder: ${path}`);
+            $('#selectDefaultFolderSubmitOutputText').text(`Default export folder: ${path}`);
 
             Notifier.info(path);
         });
@@ -161,10 +161,24 @@ module.exports = {
 
     loadSettings: async () => {
         try {
-            Saves.createFolder();
+            Files.createConfigFolder();
         } catch (e) {
-            Notifier.error("Unable to create the Documents/FribbelsOptimizerSaves folder. Try disabling running the app as admin and disabling your virus scan");
+            Notifier.error("Unable to create the app config folder. Make sure the app folder is writable.");
             return;
+        }
+
+        // Migrate only app-managed config from the old Documents location on first run.
+        try {
+            const legacySettingsPath = Files.path(legacySavesFolder + "/settings.ini");
+            if (!fs.existsSync(Files.path(settingsPath)) && fs.existsSync(legacySettingsPath)) {
+                fs.copyFileSync(legacySettingsPath, Files.path(settingsPath));
+            }
+        } catch (e) {
+            console.warn("Unable to migrate legacy settings", e);
+        }
+
+        if (!fs.existsSync(Files.path(settingsPath))) {
+            Files.saveFile(settingsPath, JSON.stringify(module.exports.getDefaultSettings(), null, 2));
         }
 
         console.log("LOAD SETTINGS", settingsPath);
@@ -205,6 +219,10 @@ module.exports = {
             settingDefaultKeepCurrent: settings.settingDefaultKeepCurrent
         }
         pathOverride = settings.settingDefaultPath;
+        if (settings.settingDefaultPath && Files.path(settings.settingDefaultPath) === Files.path(legacySavesFolder)) {
+            pathOverride = defaultPath;
+            settings.settingDefaultPath = defaultPath;
+        }
 
         console.warn("changing path override to: " + pathOverride);
 
@@ -292,17 +310,7 @@ module.exports = {
         console.warn(settings);
         ColorPicker.loadColorSettings(settings)
 
-        const currentVersion = Updater.getCurrentVersion();
-        if (settings.settingVersion) {
-            if (currentVersion != settings.settingVersion) {
-
-                Updater.showNewFeatures(currentVersion);
-                module.exports.saveSettings();
-            }
-        } else {
-            Updater.showNewFeatures(currentVersion);
-            module.exports.saveSettings();
-        }
+        // Version-change popups were removed for this custom offline build.
 
         if (settings.settingArchetypes) {
             GearRating.setArchetypes(settings.settingArchetypes)
@@ -314,9 +322,9 @@ module.exports = {
 
     saveSettings: async () => {
         try {
-            Saves.createFolder();
+            Files.createConfigFolder();
         } catch (e) {
-            Notifier.error("Unable to create the Documents/FribbelsOptimizerSaves folder. Try disabling running the app as admin and disabling your virus scan");
+            Notifier.error("Unable to create the app config folder. Make sure the app folder is writable.");
             return;
         }
 

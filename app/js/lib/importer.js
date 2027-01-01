@@ -3,11 +3,6 @@ const remote = require('@electron/remote');
 const dialog = remote.dialog;
 const currentWindow = remote.getCurrentWindow();
 
-const documentsPath = remote.app.getPath('documents');
-const savesFolder = documentsPath + '/FribbelsOptimizerSaves';
-
-const defaultPath = savesFolder;
-
 module.exports = {
 
     addEventListener: () => {
@@ -123,7 +118,7 @@ module.exports = {
                 if (err) {
                     console.error(err)
                     if (isEpermError(err)) {
-                        Dialog.error("Unable to save file. Please try disabling your antivirus, or add the app as an exception, then restarting the app in admin mode. Check if your saves folder is under OneDrive on the Settings tab, and if so, change it to somewhere else.")
+                        Dialog.error("Unable to save file. Please try disabling your antivirus, or add the app as an exception, then restarting the app in admin mode. Make sure the app folder and selected export folder are writable.")
                     } else {
                         Notifier.error(i18next.t("Unable to write file") + filename + " - " + err);
                     }
@@ -168,7 +163,7 @@ module.exports = {
                 if (err) {
                     console.error(err)
                     if (isEpermError(err)) {
-                        Dialog.error("Unable to save file. Please try disabling your antivirus, or add the app as an exception, then restarting the app in admin mode. Check if your saves folder is under OneDrive on the Settings tab, and if so, change it to somewhere else.")
+                        Dialog.error("Unable to save file. Please try disabling your antivirus, or add the app as an exception, then restarting the app in admin mode. Make sure the app folder and selected export folder are writable.")
                     } else {
                         Notifier.error(i18next.t("Unable to write file") + filename + " - " + err);
                     }
@@ -255,7 +250,7 @@ module.exports = {
 
                 $('#importScreenshotsOutputText').text(`${i18next.t('Merged')} ${items.length} ${i18next.t('items from')} ${path}`)
             } catch (e) {
-                Dialog.htmlError(i18next.t("Error occurred while parsing gear. Check that you have <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#installing-the-app'>64-bit version of Java 8</a> installed and try again.") + e);
+                Dialog.htmlError(i18next.t("Error occurred while parsing gear. Check that you have <a href='https://github.com/CallMeAza/E7_Optimizer#installing-the-app'>64-bit version of Java 8</a> installed and try again.") + e);
                 console.error(e)
             }
         })
@@ -300,7 +295,7 @@ module.exports = {
 
                 $('#importAppendOutputText').text(`${i18next.t('Appended')} ${items.length} ${i18next.t('items from')} ${path}`)
             } catch (e) {
-                Dialog.htmlError(i18next.t("Error occurred while parsing gear. Check that you have <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#installing-the-app'>64-bit version of Java 8</a> installed and try again.") + e);
+                Dialog.htmlError(i18next.t("Error occurred while parsing gear. Check that you have <a href='https://github.com/CallMeAza/E7_Optimizer#installing-the-app'>64-bit version of Java 8</a> installed and try again.") + e);
                 console.error(e)
             }
         })
@@ -344,7 +339,7 @@ module.exports = {
 
                 Saves.autoSave()
             } catch (e) {
-                Dialog.htmlError(i18next.t("Error occurred while parsing gear. Check that you have <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#installing-the-app'>64-bit version of Java 8</a> installed and try again.") + e);
+                Dialog.htmlError(i18next.t("Error occurred while parsing gear. Check that you have <a href='https://github.com/CallMeAza/E7_Optimizer#installing-the-app'>64-bit version of Java 8</a> installed and try again.") + e);
                 console.error(e);
             }
         })
@@ -422,7 +417,7 @@ module.exports = {
 
                 Saves.autoSave()
             } catch (e) {
-                Dialog.htmlError(i18next.t("Error occurred while parsing gear. Check that you have <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#installing-the-app'>64-bit version of Java 8</a> installed and try again.") + e);
+                Dialog.htmlError(i18next.t("Error occurred while parsing gear. Check that you have <a href='https://github.com/CallMeAza/E7_Optimizer#installing-the-app'>64-bit version of Java 8</a> installed and try again.") + e);
                 console.error(e)
             }
         });

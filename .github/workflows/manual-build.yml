@@ -61,9 +61,9 @@ jobs:
       - name: Build renderer and main
         run: yarn build
 
-      - name: Package Windows without publishing
+      - name: Package Windows portable ZIP without publishing
         if: inputs.platform == 'windows'
-        run: npx electron-builder build --win --x64 --publish never
+        run: npx electron-builder build --win zip --x64 --publish never
 
       - name: Patch locked dmg-builder for Python 3
         if: inputs.platform == 'macos'
@@ -86,12 +86,14 @@ jobs:
         shell: bash
         env:
           PLATFORM: ${{ inputs.platform }}
+          WINDOWS_ZIP_ONLY: ${{ inputs.platform == 'windows' && 'true' || 'false' }}
         run: python3 scripts/offline-draft.py verify-package release
 
       - name: Record build provenance
         shell: bash
         env:
           PLATFORM: ${{ inputs.platform }}
+          WINDOWS_ZIP_ONLY: ${{ inputs.platform == 'windows' && 'true' || 'false' }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
         run: python3 scripts/offline-draft.py record release
@@ -101,7 +103,6 @@ jobs:
         with:
           name: offline-${{ inputs.platform }}
           path: |
-            release/*.exe
             release/*.zip
             release/*.dmg
             release/build-${{ inputs.platform }}.json

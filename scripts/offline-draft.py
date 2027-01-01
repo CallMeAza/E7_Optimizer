@@ -39,23 +39,27 @@ def _verify_offline_data(data_root: Path) -> None:
 
 
 def mac_zip_arch(name: str, version: str) -> str | None:
-    match = re.fullmatch(rf"FribbelsE7Optimizer-{re.escape(version)}-(arm64-)?mac\.zip", name)
+    match = re.fullmatch(rf"E7Optimizer-{re.escape(version)}-(arm64-)?mac\.zip", name)
     return ("arm64" if match.group(1) else "x64") if match else None
 
 
 def mac_dmg_arch(name: str, version: str) -> str | None:
-    match = re.fullmatch(rf"FribbelsE7Optimizer-{re.escape(version)}(-arm64)?\.dmg", name)
+    match = re.fullmatch(rf"E7Optimizer-{re.escape(version)}(-arm64)?\.dmg", name)
     return ("arm64" if match.group(1) else "x64") if match else None
 
 
 def windows_package_kind(name: str, version: str) -> str | None:
     for kind in ('exe', 'zip'):
-        if name == f'FribbelsE7Optimizer-Setup-{version}.{kind}':
+        if name == f'E7Optimizer-{version}.{kind}':
             return kind
     return None
 
 
-def _windows_packages(root: Path, version: str) -> dict[str, Path]:
+def windows_zip_only() -> bool:
+    return os.environ.get('WINDOWS_ZIP_ONLY', 'true') == 'true'
+
+
+def _windows_packages(root: Path, version: str, zip_only: bool = False) -> dict[str, Path]:
     packages = {}
     for path in root.iterdir():
         if path.suffix.lower() not in ('.exe', '.zip'):
@@ -64,7 +68,10 @@ def _windows_packages(root: Path, version: str) -> dict[str, Path]:
         if kind is None or kind in packages or not path.is_file() or path.is_symlink():
             raise RuntimeError(f'Unexpected Windows package: {path.name}')
         packages[kind] = path
-    if set(packages) != {'exe', 'zip'}:
+    required = {'zip'} if zip_only else {'exe', 'zip'}
+    if set(packages) != required:
+        if zip_only:
+            raise RuntimeError('Only the Windows ZIP package is required')
         raise RuntimeError('Both Windows EXE and ZIP packages are required')
     return packages
 
@@ -236,7 +243,7 @@ def verify_packaged_cache(root: Path) -> None:
             _verify_mac_dmg(package, version, arch)
     elif platform == "windows":
         version = os.environ['RELEASE_TAG'].removeprefix('v')
-        packages = [_windows_packages(root, version)['zip']]
+        packages = [_windows_packages(root, version, zip_only=windows_zip_only())['zip']]
         for package in packages:
             with tempfile.TemporaryDirectory(prefix="e7-offline-zip-") as directory:
                 data_root = Path(directory) / "data"
@@ -267,7 +274,7 @@ def provenance(root: Path, platform: str, tag: str, run_id: str, attempt: str,
         version = tag.removeprefix("v")
         files = list(_mac_zip_packages(root, version).values()) + list(_mac_dmg_packages(root, version).values())
     elif platform == 'windows':
-        files = list(_windows_packages(root, tag.removeprefix('v')).values())
+        files = list(_windows_packages(root, tag.removeprefix('v'), zip_only=windows_zip_only()).values())
     else:
         raise RuntimeError('Invalid platform')
     if not files:
@@ -334,8 +341,9 @@ def verify(root: Path) -> list[Path]:
         files.append(meta_path)
     if not windows_only and any(arches != {"x64", "arm64"} for arches in mac_arches.values()):
         raise RuntimeError("Draft is missing an x64 or arm64 macOS ZIP or DMG")
-    if windows_kinds != {'exe', 'zip'}:
-        raise RuntimeError('Draft is missing Windows EXE or ZIP')
+    required_windows_kinds = {'zip'} if windows_zip_only() else {'exe', 'zip'}
+    if windows_kinds != required_windows_kinds:
+        raise RuntimeError('Draft is missing Windows ZIP' if windows_zip_only() else 'Draft is missing Windows EXE or ZIP')
     if windows_only and set(root.iterdir()) != set(files):
         raise RuntimeError("Windows-only draft contains untracked artifacts")
     return files
@@ -343,8 +351,8 @@ def verify(root: Path) -> list[Path]:
 
 def ensure_tag(tag: str, commit: str) -> None:
     """Create the lightweight tag only after the required packages verify; never move it."""
-    repo = os.environ.get("GITHUB_REPOSITORY", "RexQian/Fribbels-Epic-7-Optimizer")
-    if repo != "RexQian/Fribbels-Epic-7-Optimizer":
+    repo = os.environ.get("GITHUB_REPOSITORY", "CallMeAza/E7_Optimizer")
+    if repo != "CallMeAza/E7_Optimizer":
         raise RuntimeError("Unexpected release repository")
     endpoint = f"repos/{repo}/git/ref/tags/{tag}"
     found = command("gh", "api", endpoint, allow_failure=True)

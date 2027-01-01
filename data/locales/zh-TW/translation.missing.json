@@ -87,7 +87,7 @@
     "Use <b>merge</b> to update all your gear with new screenshots.": "使用 <b>合併資料</b> 來使用新的截圖更新你所有的裝備",
     "Use <b>add</b> only if you're using screenshots and want to update a small number of gears. Can cause duplicate gear if the screenshots include existing gear.": "當你是使用截圖匯入時，若只需要更新少量裝備，請使用 <b>新增資料</b> 。使用時請注意，若截圖中存在已匯入過的裝備，會導致裝備複製",
 
-    "Install requirements from the <a href=\"https://github.com/fribbels/Fribbels-Epic-7-Optimizer#using-the-auto-importer\">instructions on Github</a>": "根據 <a href=\"https://github.com/fribbels/Fribbels-Epic-7-Optimizer#using-the-auto-importer\">Github 上的說明</a>安裝所需的運行環境",
+    "Install requirements from the <a href=\"https://github.com/CallMeAza/E7_Optimizer#using-the-auto-importer\">instructions on Github</a>": "根據 <a href=\"https://github.com/CallMeAza/E7_Optimizer#using-the-auto-importer\">Github 上的說明</a>安裝所需的運行環境",
     "Leave your emulator open, and close Epic 7": "保持你的模擬器開啓, 退出第七史詩",
     "Click the <b>Start scanning</b> button below": "點擊 <b>開始掃描</b>",
     "Open Epic 7, and load into the lobby": "打開第七史詩直到進入大㕔, 打開背包並切換至所有裝備的頁面",
@@ -98,7 +98,7 @@
 
     "Unable to save file. Please try disabling your antivirus, or add the app as an exception, then restarting the app in admin mode.": "無法儲存檔案。請嘗試暫停你的防毒軟體，或是關閉此程式，將此程式加入防毒軟體的例外清單後，以系統管理員的身份重新開啟此程式",
     "Nothing to export yet, please select a folder": "沒有可以導出的數據，請選擇一個資料夾",
-    "Error occurred while parsing gear. Check that you have <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#installing-the-app'>64-bit version of Java 8</a> installed and try again.": "解析裝備時發生錯誤，請砍認你已安裝正確版本的 <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#installing-the-app'>64-bit version of Java 8</a> 後，再次進行嘗試",
+    "Error occurred while parsing gear. Check that you have <a href='https://github.com/CallMeAza/E7_Optimizer#installing-the-app'>64-bit version of Java 8</a> installed and try again.": "解析裝備時發生錯誤，請砍認你已安裝正確版本的 <a href='https://github.com/CallMeAza/E7_Optimizer#installing-the-app'>64-bit version of Java 8</a> 後，再次進行嘗試",
     "Java process failed. Please try restarting your app and check that you've installed the correct version of Java": "Java程序發生錯誤，請確認你已安裝正確版本的Java並重新啟動本程式",
     "Unable to load data from Epic7DB - ": "無法從Epic7DB讀取資料 - ",
     "Cannot calculate reforged stats. Find the item and fix it: ": "無法計算重鑄屬性，請確認裝備屬性是否正確",
@@ -109,7 +109,7 @@
     "Substat mods are enabled, but the hero's 'Keep' substat list is empty. Please use 'Add Substat Mods' button on the Heroes tab to adjust your mod preferences": "計算時勾選了使用副屬偏好，但該英雄的副屬偏好設定中，\"不要改變\"的欄位為空，請在英雄頁面的\"增加副屬偏好\"介面中設定",
     "Invalid sets, fill in the set filters from top to bottom.": "套裝選擇錯誤，請從上至下填入套裝選擇",
 
-    "Unexpected error while scanning items. Please check that you have <a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#using-the-auto-importer'>Python and Wireshark installed</a> correctly, then try again. Error: ": "掃描裝備時發生不可預期錯誤，請檢查是否安裝正確<a href='https://github.com/fribbels/Fribbels-Epic-7-Optimizer#using-the-auto-importer'>Python and Wireshark installed</a>並重新嘗試，錯誤：",
+    "Unexpected error while scanning items. Please check that you have <a href='https://github.com/CallMeAza/E7_Optimizer#using-the-auto-importer'>Python and Wireshark installed</a> correctly, then try again. Error: ": "掃描裝備時發生不可預期錯誤，請檢查是否安裝正確<a href='https://github.com/CallMeAza/E7_Optimizer#using-the-auto-importer'>Python and Wireshark installed</a>並重新嘗試，錯誤：",
     "Update downloaded. It will be installed on restart. Restart app now?": "更新已下載完畢，重啟本程式將會立即安裝，請問是否立即重啟？",
     "Add new items to your existing items? This can cause duplicate items if screenshots include existing gear. Use this only for the screenshot importer. If you want to update your existing gear with new screenshots, use the Merge option instead.":"",
     "Are you sure you want to overwrite the optimizer's hero data with ingame hero data?": "你確定要使用\"遊戲中英雄資料\"覆蓋掉當前計算模擬器中已儲存的英雄資料嗎？",
