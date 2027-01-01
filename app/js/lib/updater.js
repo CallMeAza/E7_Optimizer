@@ -1,4 +1,4 @@
-const currentVersion = "1.12.12-offline";
+const currentVersion = "1.12.12";
 
 global.TEST = false;
 
@@ -17,7 +17,7 @@ module.exports = {
         const checkButton = document.getElementById('checkForUpdatesSubmit');
         if (checkButton) {
             checkButton.addEventListener("click", () => {
-                Dialog.info("Automatic updates are disabled in this offline build. Download the latest portable ZIP to update.");
+                Dialog.info("Automatic updates are disabled in this portable build. Download the latest ZIP to update.");
             });
         }
     }

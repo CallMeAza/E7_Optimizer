@@ -117,7 +117,7 @@ const template = [
 const menu = Menu.buildFromTemplate(template)
 Menu.setApplicationMenu(menu)
 
-// Automatic updates are disabled for this offline portable build.
+// Automatic updates are disabled for this portable build.
 console.log("main.dev.ts");
 
 let mainWindow = null;

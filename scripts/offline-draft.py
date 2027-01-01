@@ -297,7 +297,7 @@ def record(root: Path) -> None:
 def verify(root: Path) -> list[Path]:
     tag, run_id, attempt = (os.environ[key] for key in ("RELEASE_TAG", "RUN_ID", "RUN_ATTEMPT"))
     commit = command("git", "rev-parse", "HEAD").stdout.strip()
-    if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+-offline(?:\.[0-9A-Za-z.-]+)?", tag):
+    if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(?:[-.][0-9A-Za-z.-]+)?", tag):
         raise RuntimeError("Invalid offline tag")
     expected_commit = os.environ.get("CANDIDATE_COMMIT", commit)
     if not re.fullmatch(r"[0-9a-f]{40}", expected_commit) or expected_commit != commit:
