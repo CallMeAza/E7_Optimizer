@@ -2,16 +2,15 @@ let refreshTimer = null;
 let refreshSequence = 0;
 
 function render(status) {
-    const button = document.getElementById('gpuStatusButton');
+    const indicator = document.getElementById('gpuStatusIndicator');
     const dot = document.getElementById('gpuStatusDot');
-    if (!button || !dot) {
+    if (!indicator || !dot) {
         return;
     }
 
     const ready = !!(status && status.ready);
     dot.classList.toggle('gpu-ready', ready);
-    button.classList.toggle('gpu-ready', ready);
-    button.setAttribute('aria-pressed', status && status.enabled ? 'true' : 'false');
+    indicator.classList.toggle('gpu-ready', ready);
 
     let tooltip;
     if (ready) {
@@ -32,26 +31,16 @@ function render(status) {
         tooltip = 'GPU\nNot available: ' + ((status && status.message) || 'No compatible OpenCL GPU detected');
     }
 
-    tooltip += '\nClick to ' + (status && status.enabled ? 'disable' : 'enable') + ' GPU acceleration.';
-    button.title = tooltip;
-    button.setAttribute('aria-label', tooltip.split('\n')[0]);
+    indicator.title = tooltip;
+    indicator.setAttribute('aria-label', tooltip.split('\n')[0]);
 }
 
 const gpuStatus = {
     initialize: () => {
-        const button = document.getElementById('gpuStatusButton');
-        if (!button) {
+        const indicator = document.getElementById('gpuStatusIndicator');
+        if (!indicator) {
             return;
         }
-
-        button.addEventListener('click', async () => {
-            const checkbox = document.getElementById('settingGpu');
-            if (!checkbox) {
-                return;
-            }
-            checkbox.checked = !checkbox.checked;
-            await Settings.saveSettings();
-        });
 
         render({ enabled: true, detecting: true });
         module.exports.refresh();
