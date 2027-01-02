@@ -50,7 +50,8 @@ module.exports = {
         const getAllItemsResponse = await Api.getAllItems();
         const gridOptions = {
             defaultColDef: {
-                width: 45,
+                width: 60,
+                resizable: true,
                 sortable: true,
                 sortingOrder: ['desc', 'asc', null],
                 cellStyle: columnGradient,
