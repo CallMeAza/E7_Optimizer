@@ -1,4 +1,4 @@
-// Guild War Counter Finder API service
+// GW Meta API service
 // Fetches matchup data from ep7guildwar.duckdns.org
 // Implements pagination, caching, quota handling, and error handling.
 
@@ -108,7 +108,7 @@ function checkOwnership(heroIds, allHeroes) {
 }
 
 /**
- * API Service for Guild War Counters
+ * API Service for GW Meta
  */
 module.exports = {
 
@@ -117,7 +117,7 @@ module.exports = {
      */
     initialize: async () => {
         // Cache is managed via localStorage, no explicit init needed
-        console.log('Guild War Counter Finder API initialized');
+        console.log('GW Meta API initialized');
     },
 
     /**

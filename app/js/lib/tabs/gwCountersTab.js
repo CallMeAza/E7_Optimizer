@@ -14,11 +14,11 @@ let gwState = {
 const i18next = global.i18next;
 
 /**
- * Initialize the Guild War Counters tab
+ * Initialize the GW Meta tab
  */
 module.exports = {
     initialize: async () => {
-        console.log('Guild War Counters tab initialized');
+        console.log('GW Meta tab initialized');
 
         // Load hero IDs into selectors
         await module.exports.loadHeroSelectors();
@@ -85,7 +85,7 @@ module.exports = {
         // Defense hero selectors change - clear results
         ['gwDefenseHero1', 'gwDefenseHero2', 'gwDefenseHero3'].forEach(id => {
             document.getElementById(id).addEventListener('change', () => {
-                document.getElementById('gwCountersResults').innerHTML = '';
+                document.getElementById('gwMetaResults').innerHTML = '';
                 gwState.cachedMatchups.clear();
             });
         });
@@ -152,7 +152,7 @@ module.exports = {
 
         // Validate selection
         if (gwState.defenseHeroes.some(h => h === '')) {
-            document.getElementById('gwCountersResults').innerHTML =
+            document.getElementById('gwMetaResults').innerHTML =
                 '<div class="gwNoResults">' +
                 i18next.t('Please select exactly 3 defense heroes') +
                 '</div>';
@@ -160,7 +160,7 @@ module.exports = {
         }
 
         // Show loading state
-        const resultsDiv = document.getElementById('gwCountersResults');
+        const resultsDiv = document.getElementById('gwMetaResults');
         resultsDiv.innerHTML = '<div class="gwStateInfo">Finding counters...</div>';
 
         try {

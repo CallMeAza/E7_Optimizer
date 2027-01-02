@@ -74,11 +74,8 @@ window.jQuery = $;
   <input type="radio" name="tabset" id="tab7" >
   <label for="tab7" class="tabLabel" data-t>Settings</label>
   <!-- Tab 7 -->
-  <input type="radio" name="tabset" id="tab8" >
-  <label for="tab8" class="tabLabel" data-t>Information</label>
-
   <input type="radio" name="tabset" id="tab9" style="display: none">
-  <label for="tab9" class="tabLabel" style="display: none" data-t>Guild War Counters</label>
+  <label for="tab9" class="tabLabel" style="display: none" data-t>GW Meta</label>
 
   <input type="radio" name="tabset" id="tab10" >
   <label for="tab10" class="tabLabelLink" data-t>GW Meta</label>
@@ -2233,15 +2230,15 @@ window.jQuery = $;
     </div>
 
 
-    <div id="gwCountersTab" class="tab-panel">
-      <div class="gwCountersContainer">
-        <div class="gwCountersHeader">
-          <h2 data-t>Guild War Counter Finder</h2>
+    <div id="gwMetaTab" class="tab-panel">
+      <div class="gwMetaContainer">
+        <div class="gwMetaHeader">
+          <h2 data-t>GW Meta</h2>
           <p data-t>Find the best attacking teams against selected enemy defense heroes</p>
         </div>
 
-        <div class="gwCountersFilters">
-          <div class="gwCountersDefenseSelection">
+        <div class="gwMetaFilters">
+          <div class="gwMetaDefenseSelection">
             <label for="gwDefenseHero1" data-t>Defense Hero 1</label>
             <select id="gwDefenseHero1" class="gwHeroSelector"></select>
             <label for="gwDefenseHero2" data-t>Defense Hero 2</label>
@@ -2250,7 +2247,7 @@ window.jQuery = $;
             <select id="gwDefenseHero3" class="gwHeroSelector"></select>
           </div>
 
-          <div class="gwCountersOptions">
+          <div class="gwMetaOptions">
             <label for="gwMinMatches" data-t>Min Total Matches</label>
             <input type="number" id="gwMinMatches" class="gwInputMinMatches" value="20" min="1" step="1" data-t>
 
@@ -2264,7 +2261,7 @@ window.jQuery = $;
           </div>
         </div>
 
-        <div class="gwCountersActions">
+        <div class="gwMetaActions">
           <button id="gwFindCountersBtn" class="gwFindCountersBtn" data-t>Find Counters</button>
           <label class="gwOwnedOnlyLabel">
             <input type="checkbox" id="gwOwnedOnly" checked data-t> Owned only
@@ -2272,15 +2269,15 @@ window.jQuery = $;
           <button id="gwShowAllBtn" class="gwShowAllBtn" data-t>Show teams with heroes I don't own</button>
         </div>
 
-        <div id="gwCountersResults" class="gwCountersResults">
+        <div id="gwMetaResults" class="gwMetaResults">
           <!-- Results will be populated here -->
         </div>
       </div>
     </div>
 
-    <!-- Guild War Counters on GW Meta tab -->
+    <!-- GW Meta on GW Meta tab -->
     <!-- This panel is shown when tab10 (GW Meta) is selected -->
-    <div id="gwCountersTab" class="tab-panel">
+    <div id="gwMetaTab" class="tab-panel">
 
       
 
