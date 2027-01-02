@@ -77,8 +77,11 @@ window.jQuery = $;
   <input type="radio" name="tabset" id="tab8" >
   <label for="tab8" class="tabLabel" data-t>Information</label>
 
-  <input type="radio" name="tabset" id="tab10" disabled >
-  <label for="tab10" class="tabLabelLink" data-t onclick="electron.shell.openExternal('https://fribbels.github.io/e7/gw-meta.html');" >GW Meta ⧉</label>
+  <input type="radio" name="tabset" id="tab9" style="display: none">
+  <label for="tab9" class="tabLabel" style="display: none" data-t>Guild War Counters</label>
+
+  <input type="radio" name="tabset" id="tab10" >
+  <label for="tab10" class="tabLabelLink" data-t>GW Meta</label>
 
   <!-- Tab 10 -->
 <!--   <input type="radio" name="tabset" id="tab10" style="display: none">
@@ -2230,55 +2233,59 @@ window.jQuery = $;
     </div>
 
 
-    <div id="aboutTab" class="tab-panel">
+    <div id="gwCountersTab" class="tab-panel">
+      <div class="gwCountersContainer">
+        <div class="gwCountersHeader">
+          <h2 data-t>Guild War Counter Finder</h2>
+          <p data-t>Find the best attacking teams against selected enemy defense heroes</p>
+        </div>
 
-      <h1 data-t>Links</h1>
-      <img class="badgeIcon" id="discordBadge" src="./assets/badgediscord.png"></img>
-      <p data-t>Join the optimizer Discord server for tech support, suggestions, and announcements.</p>
+        <div class="gwCountersFilters">
+          <div class="gwCountersDefenseSelection">
+            <label for="gwDefenseHero1" data-t>Defense Hero 1</label>
+            <select id="gwDefenseHero1" class="gwHeroSelector"></select>
+            <label for="gwDefenseHero2" data-t>Defense Hero 2</label>
+            <select id="gwDefenseHero2" class="gwHeroSelector"></select>
+            <label for="gwDefenseHero3" data-t>Defense Hero 3</label>
+            <select id="gwDefenseHero3" class="gwHeroSelector"></select>
+          </div>
 
-      <div class="horizontalSpace" ></div>
-      <div class="horizontalSpace" ></div>
-      <div class="horizontalSpace" ></div>
-      <div class="horizontalSpace" ></div>
-      <img class="badgeIcon" id="githubBadge" src="./assets/badgegithub.png"></img>
-      <p data-t>Instructions and guides can be found on the GitHub page, along with new version downloads.</p>
+          <div class="gwCountersOptions">
+            <label for="gwMinMatches" data-t>Min Total Matches</label>
+            <input type="number" id="gwMinMatches" class="gwInputMinMatches" value="20" min="1" step="1" data-t>
 
+            <label for="gwSortMethod" data-t>Sort By</label>
+            <select id="gwSortMethod" class="gwSortSelector">
+              <option value="recommended" data-t>Recommended (Wilson score)</option>
+              <option value="winrate" data-t>Highest win rate</option>
+              <option value="matches" data-t>Most matches</option>
+              <option value="wins" data-t>Highest wins</option>
+            </select>
+          </div>
+        </div>
 
-      <h1 data-t>Thank you</h1>
-      <p class="thankYouContainer" data-t>
-        I want to thank the entire community for all the love and support that you've shown for the optimizer. This project has been a bunch of fun to build, and I hope you find it just as enjoyable to optimize and gear your favorite characters. Please feel free to reach out to me on the Discord server for setup help, ideas and suggestions, signing up as beta tester, or just come by to chat!
-      </p>
-      <p data-t>
-        A special thank you to the wonderful people that have contributed and helped make the optimizer possible:
-      </p>
-      <ul class="thankList">
-        <li>
-          <p data-t>Marioth - for helping the discord community & keeping the optimizer updated</p>
-        </li>
-        <li>
-          <p data-t>Taokonn - for the user interface design and user experience research and guidance</p>
-        </li>
-        <li>
-          <p data-t>TriATK - for all your contributions to the codebase and making translations possible</p>
-        </li>
-        <li>
-          <p data-t>Somax - for creating the dark mode and making the optimizer usable at night</p>
-        </li>
-        <li>
-          <p data-t>Translation team - for helping to make the optimizer accessible for multiple languages</p>
-        </li>
-        <li>
-          <p data-t>Beta testers - for helping to find bugs and providing valuable feedback</p>
-        </li>
-      </ul>
+        <div class="gwCountersActions">
+          <button id="gwFindCountersBtn" class="gwFindCountersBtn" data-t>Find Counters</button>
+          <label class="gwOwnedOnlyLabel">
+            <input type="checkbox" id="gwOwnedOnly" checked data-t> Owned only
+          </label>
+          <button id="gwShowAllBtn" class="gwShowAllBtn" data-t>Show teams with heroes I don't own</button>
+        </div>
 
-      <h1 id="version_label" style="text-align:left;float:left;" data-t>Current version</h1>
-      <h1 id="version" style="text-align:left;float:left;" data-t>Loading...</h1>
-      <hr style="clear:both;visibility: hidden;"/>
-      <br>
-
-      <input type="submit" value="Check for updates" class="gearPreviewButton" id="checkForUpdatesSubmit" data-t>
+        <div id="gwCountersResults" class="gwCountersResults">
+          <!-- Results will be populated here -->
+        </div>
+      </div>
     </div>
+
+    <!-- Guild War Counters on GW Meta tab -->
+    <!-- This panel is shown when tab10 (GW Meta) is selected -->
+    <div id="gwCountersTab" class="tab-panel">
+
+      
+
+
+
 
   </div>
 </div>

@@ -50,6 +50,7 @@ global.OptimizerTab = require('./tabs/optimizerTab');
 global.MultiOptimizerTab = require('./tabs/multiOptimizerTab');
 global.ItemsTab = require('./tabs/itemsTab');
 global.EnhancingTab = require('./tabs/enhancingTab');
+global.GwCountersTab = require('./tabs/gwCountersTab');
 
 // Grid
 global.HeroesGrid = require('./grids/heroesGrid');
@@ -128,6 +129,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         Saves.initialize();
         await Saves.loadAutoSave();
         MultiOptimizerTab.initialize();
+        GwCountersTab.initialize();
 
         Tooltip.initialize();
         ColorPicker.initialize();

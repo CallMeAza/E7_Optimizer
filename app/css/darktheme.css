@@ -331,3 +331,179 @@ input[type=checkbox]:checked:after {
   display: block;
   background-color: var(--inactive-color);
 }
+
+/* Guild War Counters */
+
+.gwCountersContainer {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.gwCountersHeader {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.gwCountersHeader h2 {
+    margin: 0 0 8px 0;
+    color: var(--font-color);
+    font-size: 18px;
+}
+
+.gwCountersHeader p {
+    margin: 0;
+    color: var(--inactive-color);
+    font-size: 14px;
+}
+
+.gwCountersFilters {
+    margin-bottom: 20px;
+}
+
+.gwCountersDefenseSelection {
+    margin-bottom: 15px;
+}
+
+.gwCountersDefenseSelection label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--font-color);
+    font-size: 14px;
+}
+
+.gwHeroSelector {
+    width: 100%;
+    padding: 8px;
+    background-color: var(--input-color);
+    color: var(--font-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.gwCountersOptions {
+    margin-top: 15px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.gwCountersOptions label {
+    color: var(--font-color);
+    font-size: 13px;
+}
+
+.gwInputMinMatches {
+    width: 80px;
+    padding: 6px;
+    background-color: var(--input-color);
+    color: var(--font-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.gwSortSelector {
+    padding: 6px;
+    background-color: var(--input-color);
+    color: var(--font-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.gwCountersActions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.gwFindCountersBtn {
+    padding: 8px 16px;
+    background-color: var(--accent-green);
+    color: var(--bg-color);
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.gwFindCountersBtn:hover {
+    background-color: #00a080;
+}
+
+.gwOwnedOnlyLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--font-color);
+    font-size: 13px;
+}
+
+.gwShowAllBtn {
+    padding: 8px 16px;
+    background-color: transparent;
+    color: var(--font-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    background-color: var(--bg-color);
+}
+
+.gwShowAllBtn:hover {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+}
+
+.gwCountersResults {
+    width: 100%;
+}
+
+.gwCountersTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.gwCountersTable th,
+.gwCountersTable td {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    color: var(--font-color);
+}
+
+.gwCountersTable th {
+    background-color: var(--input-color);
+    font-size: 12px;
+    color: var(--inactive-color);
+}
+
+.gwCountersTable tr:nth-child(even) {
+    background-color: var(--bg-color);
+}
+
+.gwCountersTable tr:hover {
+    background-color: var(--input-color);
+}
+
+.gwNoResults {
+    padding: 20px;
+    text-align: center;
+    color: var(--inactive-color);
+    font-style: italic;
+}
+
+.gwStateInfo {
+    color: var(--inactive-color);
+    font-size: 12px;
+    margin-top: 10px;
+}

@@ -19,6 +19,8 @@ var defaultOptimizerSettings = {
     settingDefaultLockedItems: false,
     settingDefaultEquippedItems: false,
     settingDefaultKeepCurrent: false,
+    settingGwMinMatches: 20,
+    settingGwSortMethod: 'recommended',
 }
 
 function formatNumbersOnKey(event) {
@@ -68,15 +70,20 @@ module.exports = {
             'settingDefaultLockedItems',
             'settingDefaultEquippedItems',
             'settingDefaultKeepCurrent',
+            'settingGwMinMatches',
+            'settingGwSortMethod',
         ];
 
         $('#optionsExcludeGearFrom').change(module.exports.saveSettings)
         $('#optionsEnhanceLimit').change(module.exports.saveSettings)
 
         for (var id of settingsIds) {
-            document.getElementById(id).addEventListener('change', (event) => {
-                module.exports.saveSettings();
-            });
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('change', (event) => {
+                    module.exports.saveSettings();
+                });
+            }
         }
 
         document.getElementById('selectDefaultFolderSubmit').addEventListener("click", async () => {
@@ -141,6 +148,8 @@ module.exports = {
             settingDefaultLockedItems: false,
             settingDefaultEquippedItems: false,
             settingDefaultKeepCurrent: false,
+            settingGwMinMatches: 20,
+            settingGwSortMethod: 'recommended',
             settingBackgroundColor: '#212529',
             settingTextColorPicker: '#E2E2E2',
             settingAccentColorPicker: '#F84C48',
